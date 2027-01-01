@@ -94,7 +94,7 @@ def test_field_access_as_attribute() -> None:
     dset.y[:] = 1
     for val in dset.y:
         assert val == 1
-    dset.x = np.arange(100, 200)  # type: ignore[attr-defined]  # pyright: ignore[reportAttributeAccessIssue]
+    dset.x = np.arange(100, 200)  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]
     assert np.array_equal(dset.x + dset.y, np.arange(101, 201))
     assert len(dset["z"]) == 100
     assert len(dset.z) == 100
@@ -124,7 +124,7 @@ def test_read_only() -> None:
     assert not dset.metadata.read_only
 
     # can modify data
-    dset[:] = 1  # type: ignore[unreachable]
+    dset[:] = 1
     assert np.array_equal(dset, np.ones(100))
 
     # make read only again
@@ -168,7 +168,7 @@ def test_copy() -> None:
 
     assert not copy.read_only
     assert not copy.metadata.read_only
-    assert orig.read_only  # type: ignore[unreachable]
+    assert orig.read_only
     assert orig.metadata.read_only
 
     val = 7 if orig[1] != 7 else 8
@@ -326,7 +326,7 @@ def test_pow() -> None:
         assert isinstance(result, Dataset)
         assert np.array_equal(result, np.array([4.0, 25.0, 216.0]))
 
-        result = pow(lhs, d1)  # type: ignore[misc]  # pyright: ignore[reportCallIssue, reportArgumentType, reportUnknownVariableType]
+        result = pow(lhs, d1)
         assert isinstance(result, Dataset)
         assert np.array_equal(result, np.array([4.0, 25.0, 216.0]))
 

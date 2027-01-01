@@ -35,7 +35,7 @@ class JSONWriter(Writer):
     level (instead of the default value of two spaces) when the [with][]{:target="_blank"} block exits.
     """
 
-    def write(  # noqa: C901, PLR0912, PLR0915
+    def write(  # ty: ignore[missing-override-decorator]  # noqa: C901, PLR0912, PLR0915
         self, file: PathLike | WriteLike | None = None, root: Group | None = None, **kwargs: Any
     ) -> None:
         """Write to a [JSON](https://www.json.org/){:target="_blank"} file.
@@ -68,14 +68,14 @@ class JSONWriter(Writer):
         if file is None:
             file = self.file
 
-        if not file:
+        if file is None:
             msg = "You must specify a file to write the root to"
             raise ValueError(msg)
 
         if root is None:
             root = self
-        elif not isinstance(root, Group):  # pyright: ignore[reportUnnecessaryIsInstance]
-            msg = "The root parameter must be a Group object"  # type: ignore[unreachable]  # pyright: ignore[reportUnreachable]
+        elif not isinstance(root, Group):
+            msg = "The root parameter must be a Group object"
             raise TypeError(msg)
 
         def add_dataset(d: dict[str, Any], dataset: Dataset) -> None:
@@ -97,7 +97,7 @@ class JSONWriter(Writer):
             if root_key not in dict_:
                 dict_[root_key] = dict(**meta_to_dict(value.metadata))
                 if root.is_dataset(value):
-                    add_dataset(dict_[root_key], value)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+                    add_dataset(dict_[root_key], value)
 
             if len(nodes) > 2:  # noqa: PLR2004
                 vertex = dict_[root_key]
@@ -108,7 +108,7 @@ class JSONWriter(Writer):
                 if leaf_key not in vertex:
                     vertex[leaf_key] = dict(**meta_to_dict(value.metadata))
                     if root.is_dataset(value):
-                        add_dataset(vertex[leaf_key], value)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+                        add_dataset(vertex[leaf_key], value)
 
         open_kwargs = {
             "mode": kwargs.pop("mode", None),
@@ -142,16 +142,16 @@ class JSONWriter(Writer):
         header = "#File created with: MSL JSONWriter version 1.0\n"
 
         if isinstance(file, (bytes, str, os.PathLike)):
-            with open(file, **open_kwargs) as fp:  # pyright: ignore[reportUnknownVariableType]  # noqa: PTH123
-                _ = fp.write(header)  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
-                json.dump(dict_, fp, **kwargs)  # pyright: ignore[reportUnknownArgumentType]
+            with open(file, **open_kwargs) as fp:  # pyrefly: ignore[unknown-variable-type]  # ty: ignore[no-matching-overload]  # noqa: PTH123
+                _ = fp.write(header)  # pyrefly: ignore[unknown-attribute-access, unknown-variable-type]
+                json.dump(dict_, fp, **kwargs)  # pyrefly: ignore[unknown-argument-type]
         elif isinstance(file, BufferedIOBase):
             encoding = open_kwargs["encoding"]
-            _ = file.write(header.encode(encoding))  # pyright: ignore[reportArgumentType]
-            _ = file.write(json.dumps(dict_, **kwargs).encode(encoding))  # pyright: ignore[reportArgumentType]
+            _ = file.write(header.encode(encoding))
+            _ = file.write(json.dumps(dict_, **kwargs).encode(encoding))
         else:
-            _ = file.write(header)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
-            json.dump(dict_, file, **kwargs)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+            _ = file.write(header)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
+            json.dump(dict_, file, **kwargs)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
 
 INFINITY = float("inf")
@@ -161,7 +161,7 @@ class _NumpyEncoder(json.JSONEncoder):
     """Custom JSON encoder that writes a 1-dimensional list on a single line and handles numpy objects."""
 
     @no_type_check
-    def iterencode(self, o: object, _one_shot: bool = False) -> Iterator[str]:  # noqa: FBT001, FBT002
+    def iterencode(self, o: object, _one_shot: bool = False) -> Iterator[str]:  # ty: ignore[missing-override-decorator]  # noqa: FBT001, FBT002
         """Essentially a copy-paste from the builtin method, except _one_shot is assumed to be False."""
         markers = {} if self.check_circular else None
         _encoder = json.encoder.encode_basestring_ascii if self.ensure_ascii else json.encoder.encode_basestring
@@ -205,13 +205,13 @@ class _NumpyEncoder(json.JSONEncoder):
         )
         return _iterencode(o, 0)
 
-    def default(self, o: object) -> Any:
+    def default(self, o: object) -> Any:  # ty: ignore[missing-override-decorator]
         if isinstance(o, np.ndarray):
             return o.tolist()
         if isinstance(o, np.integer):
-            return int(o)  # pyright: ignore[reportUnknownArgumentType]
+            return int(o)
         if isinstance(o, np.floating):
-            return float(o)  # pyright: ignore[reportUnknownArgumentType]
+            return float(o)
         if isinstance(o, np.bool_):
             return bool(o)
         if isinstance(o, bytes):
@@ -219,7 +219,6 @@ class _NumpyEncoder(json.JSONEncoder):
         return super().default(o)
 
 
-@no_type_check
 def _make_iterencode(  # noqa: C901, PLR0913, PLR0915
     *,
     markers: dict[Any, Any] | None,
@@ -232,16 +231,16 @@ def _make_iterencode(  # noqa: C901, PLR0913, PLR0915
     _sort_keys: bool,
     _skip_keys: bool,
     ## HACK: hand-optimized bytecode; turn globals into locals  # noqa: FIX004
-    ValueError=ValueError,  # noqa: A002, ANN001, N803
-    dict=dict,  # noqa: A002, ANN001
-    float=float,  # noqa: A002, ANN001
-    id=id,  # noqa: A002, ANN001
-    int=int,  # noqa: A002, ANN001
-    isinstance=isinstance,  # noqa: A002, ANN001
-    list=list,  # noqa: A002, ANN001
-    str=str,  # noqa: A002, ANN001
-    tuple=tuple,  # noqa: A002, ANN001
-    _int_str=int.__repr__,  # noqa: ANN001
+    ValueError: type[ValueError] = ValueError,  # noqa: A002, N803
+    dict: type[dict[Any, Any]] = dict,  # noqa: A002
+    float: type[float] = float,  # noqa: A002
+    id: Callable[[object], int] = id,  # noqa: A002
+    int: type[int] = int,  # noqa: A002
+    isinstance: Callable[[object, Any], bool] = isinstance,  # noqa: A002
+    list: type[list[Any]] = list,  # noqa: A002
+    str: type[str] = str,  # noqa: A002
+    tuple: type[tuple[Any, ...]] = tuple,  # noqa: A002
+    _int_str: Callable[[int], str] = int.__repr__,
 ) -> Callable[..., Iterator[str]]:
     """Essentially a copy-paste from the builtin function, except for a custom __indent variable in _iterencode_list."""
 
@@ -318,7 +317,7 @@ def _make_iterencode(  # noqa: C901, PLR0913, PLR0915
             del markers[marker_id]
 
     @no_type_check
-    def _iterencode_dict(dct, _current_indent_level):  # noqa: ANN001, ANN202, C901, PLR0912, PLR0915
+    def _iterencode_dict(dct: dict[Any, Any], _current_indent_level: int):  # noqa: ANN202, C901, PLR0912, PLR0915
         if not dct:
             yield "{}"
             return

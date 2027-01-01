@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     else:
         from typing import TypeVar
 
-        Self = TypeVar("Self", bound="GSheetsReader")  # pyright: ignore[reportUnreachable]
+        Self = TypeVar("Self", bound="GSheetsReader")
 
 
 _google_file_id_regex = re.compile(r"^1[a-zA-Z0-9_-]{43}$")
@@ -108,7 +108,7 @@ class GSheetsReader(Spreadsheet):
         """Close the connection to the GSheet API service."""
         self._gsheets.close()
 
-    def read(  # noqa: C901, PLR0912, PLR0913
+    def read(  # ty: ignore[missing-override-decorator]  # noqa: C901, PLR0912, PLR0913
         self,
         cells: str | None = None,
         sheet: str | None = None,
@@ -175,8 +175,8 @@ class GSheetsReader(Spreadsheet):
             msg = "The `invalid_date` type must be an instance of `datetime`"
             raise TypeError(msg)
 
-        if not sheet:
-            if self._cached_sheet_name:
+        if sheet is None:
+            if self._cached_sheet_name is not None:
                 sheet = self._cached_sheet_name
             else:
                 names = self.sheet_names()
@@ -190,7 +190,7 @@ class GSheetsReader(Spreadsheet):
                 sheet = names[0]
                 self._cached_sheet_name = sheet
 
-        if cells:
+        if cells is not None:
             _, r1, _, _ = to_ranges(cells)
             ranges = f"{sheet}!{cells}"
         else:
@@ -219,7 +219,7 @@ class GSheetsReader(Spreadsheet):
                 row_values.append(value)
             values.append(tuple(row_values))
 
-        if not cells:
+        if cells is None:
             return values
 
         if ":" not in cells:
@@ -229,7 +229,7 @@ class GSheetsReader(Spreadsheet):
 
         return values
 
-    def sheet_names(self) -> tuple[str, ...]:
+    def sheet_names(self) -> tuple[str, ...]:  # ty: ignore[missing-override-decorator]
         """Get the names of all sheets in the Google Sheets spreadsheet.
 
         Returns:

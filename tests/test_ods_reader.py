@@ -165,7 +165,7 @@ def test_table() -> None:  # noqa: PLR0915
     assert ods.read("A:E", sheet="BH11") == [tuple(None for _ in range(5)) for _ in range(21)]
     new = [tuple(None for _ in range(6))]
     for row in values:
-        new.append((None, *row))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]  # noqa: PERF401
+        new.append((None, *row))  # pyrefly: ignore[bad-argument-type]  # noqa: PERF401
     assert ods.read("BG10:BM22", sheet="BH11") == new
     assert ods.read("BK20:BL21", sheet="BH11") == [row[-2:] for row in values[-2:]]
     assert ods.read("AEX154041:AFB154051", sheet="AEX154041") == values

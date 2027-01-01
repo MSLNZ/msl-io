@@ -46,7 +46,7 @@ def assert_root_data(root: Root) -> None:
     assert np.array_equal(points.min(axis=0), [-5.0, -8.0])
     assert np.array_equal(points.max(axis=1), [2.0, 4.0, 6.0, 7.0])
     assert np.array_equal(points, [[1.0, 2.0], [3.0, 4.0], [-5.0, 6.0], [7.0, -8.0]])
-    assert isinstance(points[0, 1], float)  # type: ignore[unreachable]
+    assert isinstance(points[0, 1], float)
 
 
 def test_none_type() -> None:
@@ -88,7 +88,7 @@ def test_exception_raised() -> None:
             with writer(path) as root:
                 assert root.file == path
                 assert repr(root) == f"<{writer.__name__} 'bar' (0 groups, 0 datasets, 0 metadata)>"
-                _ = 1 / 0
+                _ = 1 / 0  # pyrefly: ignore[division-by-zero]  # ty: ignore[division-by-zero]
 
         root2 = read(path)
         assert root2.file == path
@@ -104,7 +104,7 @@ def test_exception_raised() -> None:
                 fill_root_with_data(root)
                 assert_root_data(root)
                 assert repr(root) == f"<{writer.__name__} 'bar' (2 groups, 1 dataset, 2 metadata)>"
-                _ = 1 / 0
+                _ = 1 / 0  # pyrefly: ignore[division-by-zero]  # ty: ignore[division-by-zero]
 
         root2 = read(path)
         assert root2.file == path

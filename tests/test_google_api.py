@@ -12,9 +12,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from google.auth.exceptions import RefreshError
-from googleapiclient.errors import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]
-    HttpError,  # pyright: ignore[reportUnknownVariableType]
-)
+from googleapiclient.errors import HttpError
 
 from msl.io.google_api import GCell, GCellType, GDrive, GMail, GSheets, GValueOption
 
@@ -195,13 +193,13 @@ def test_gsheets_cells() -> None:  # noqa: PLR0915
     assert sr is not None
 
     # invalid spreadsheet_id
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = sr.cells(empty_id[:-1] + "A")
 
     # valid spreadsheet_id, invalid sheet name
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = sr.cells(datatypes_id, ranges="invalid")
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = sr.cells(datatypes_id, ranges=["invalid"])
 
     assert sr.cells(empty_id) == {"Sheet1": [], "Sheet2": [], "Sheet3": [], "Sheet4": [], "Sheet5": []}
@@ -361,7 +359,7 @@ def test_gdrive_folder_id_exception() -> None:
 
     # specify an invalid parent ID
     assert dr.folder_id("MSL") == "14GYO5FIKmkjo9aCQGysOsxwkTtpoJODi"
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = dr.folder_id("MSL", parent_id="INVALID_Kmkjo9aCQGysOsxwkTtpoJODi")
 
 
@@ -432,7 +430,7 @@ def test_gdrive_file_id_exception() -> None:
 
     # specify an invalid parent ID
     assert dr.file_id("unique", folder_id="1oB5i-YcNCuTWxmABs-w7JenftaLGAG9C") == "1iaLNB_IZNxbFlpy-Z2-22WQGWy4wU395"
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = dr.file_id("unique", folder_id="INVALID_NCuTWxmABs-w7JenftaLGAG9C")
 
 
@@ -493,7 +491,7 @@ def test_gdrive_create_delete_folder() -> None:
     assert dw is not None
 
     # instantiated in read-only mode
-    with pytest.raises(HttpError, match=r"[iI]nsufficient"):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError, match=r"[iI]nsufficient"):
         _ = dr.create_folder("TEST")
 
     u1 = str(uuid.uuid4())
@@ -567,7 +565,7 @@ def test_gdrive_is_file() -> None:
     assert not dr.is_file("New Text Document.txt", folder_id="1oB5i-YcNCuTWxmABs-w7JenftaLGAG9C")
 
     # relative to an invalid parent folder
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = dr.is_file("unique", folder_id="INVALID_NCuTWxmABs-w7JenftaLGAG9C")
 
 
@@ -725,11 +723,11 @@ def test_read_only() -> None:
     assert dw.is_read_only(fid) is True
 
     # cannot create a new sheet
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = sw.add_sheets("Another Sheet", fid)
 
     # cannot rename
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         dw.rename(fid, "New Name")
 
     # cannot delete
@@ -737,7 +735,7 @@ def test_read_only() -> None:
         dw.delete(fid)
 
     # cannot modify a cell
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         sw.write("test2", fid, cell="A2", sheet="Sheet1")
     assert sw.values(fid) == [["test"]]
 
@@ -775,7 +773,7 @@ def test_gdrive_is_folder() -> None:
     assert dr.is_folder("msl-io-testing/f 1/f2", parent_id="14GYO5FIKmkjo9aCQGysOsxwkTtpoJODi")
 
     # relative to an invalid parent folder
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = dr.is_folder("f2", parent_id="INVALID_F5AhbUb7Lq77qzuBbvZr150X9")
 
 
@@ -789,7 +787,7 @@ def test_gdrive_upload() -> None:
     _ = temp_file.write_text("from msl.io import GDrive")
 
     # instantiated in read-only mode
-    with pytest.raises(HttpError, match=r"[iI]nsufficient"):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError, match=r"[iI]nsufficient"):
         _ = dr.upload(temp_file)
 
     file_id = dw.upload(temp_file, folder_id=dw.folder_id("MSL"), mime_type="text/x-python")
@@ -814,9 +812,9 @@ def test_gdrive_download() -> None:
 
     # cannot be a string IO object
     with pytest.raises(TypeError):
-        dr.download(file_id, save_to=io.StringIO())  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        dr.download(file_id, save_to=io.StringIO())  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(TypeError), Path("junk.txt").open("w") as f:
-        dr.download(file_id, save_to=f)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        dr.download(file_id, save_to=f)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     Path("junk.txt").unlink()  # clean up since it got created before the error was raised
 
     # a BytesIO object
@@ -874,7 +872,7 @@ def test_gdrive_empty_trash() -> None:
     assert dw is not None
 
     # instantiated in read-only mode
-    with pytest.raises(HttpError, match=r"[iI]nsufficient"):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError, match=r"[iI]nsufficient"):
         dr.empty_trash()
     dw.empty_trash()
 

@@ -32,12 +32,12 @@ def _header_dtype(dtype: str, header: list[str]) -> np.dtype:
     _, *remaining = dtype.split(":")
     data_types = "".join(remaining).rstrip()
     if not data_types:
-        return np.dtype({"names": header, "formats": [np.double] * len(header)})
+        return np.dtype({"names": header, "formats": [np.double] * len(header)})  # ty: ignore[no-matching-overload]
 
     splitted = [d.strip() for d in data_types.split(",")]
     if len(splitted) == 1:
         formats = [splitted[0].replace("*", "")] * len(header)
-        return np.dtype({"names": header, "formats": formats})
+        return np.dtype({"names": header, "formats": formats})  # ty: ignore[no-matching-overload]
 
     before: list[str] = []
     after: list[str] = []
@@ -48,8 +48,8 @@ def _header_dtype(dtype: str, header: list[str]) -> np.dtype:
             msg = f"Invalid data type {data_types!r} (check commas)" if not item else f"Invalid data type {item!r}"
             raise ValueError(msg)
 
-        byte_order, repeat, dtype = match.groups()
-        typ: str = byte_order + dtype
+        byte_order, repeat, dtype = match.groups()  # ty: ignore[unsound-assignment]
+        typ: str = byte_order + dtype  # ty: ignore[unsound-assignment]
         if repeat == "*":
             if repeat_dtype:
                 msg = "Using the * character to repeat a data type can only be used once"
@@ -64,7 +64,7 @@ def _header_dtype(dtype: str, header: list[str]) -> np.dtype:
             before.extend([typ] * n)
 
     formats = before if not repeat_dtype else before + [repeat_dtype] * (len(header) - len(before) - len(after)) + after
-    return np.dtype({"names": header, "formats": formats})
+    return np.dtype({"names": header, "formats": formats})  # ty: ignore[no-matching-overload]
 
 
 extension_delimiter_map: dict[str, str] = {".csv": ","}
@@ -112,7 +112,8 @@ def read_table_text(file: PathLike | ReadLike, **kwargs: Any) -> Dataset:  # noq
     ]
 
     if not first_line:
-        header, data = [], np.array([])
+        header: list[str] = []
+        data = np.array([])
     else:
         header = first_line[0].split(kwargs["delimiter"])
 
@@ -332,12 +333,10 @@ def read_table_ods(  # noqa: PLR0913
 
 
 def _spreadsheet_to_dataset(table: list[tuple[Any, ...]], file: str, dtype: DTypeLike | None) -> Dataset:
-    header: Any
-    data: Any
-    header, data = (table[0], table[1:]) if table else ([], [])
+    header, data = (table[0], table[1:]) if table else ([], [])  # pyrefly: ignore[implicit-any-empty-container]
 
     if isinstance(dtype, str) and dtype[:6].lower().startswith("header"):
-        dtype = _header_dtype(dtype, header)
+        dtype = _header_dtype(dtype, header)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     return Dataset(
         name=get_basename(file),

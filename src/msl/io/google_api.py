@@ -15,19 +15,10 @@ try:
     from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
-    from google_auth_oauthlib.flow import (  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
-        InstalledAppFlow,  # pyright: ignore[reportUnknownVariableType]
-    )
-    from googleapiclient.discovery import (  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
-        build,  # pyright: ignore[reportUnknownVariableType]
-    )
-    from googleapiclient.errors import (  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
-        HttpError,  # pyright: ignore[reportUnknownVariableType]
-    )
-    from googleapiclient.http import (  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
-        MediaFileUpload,  # pyright: ignore[reportUnknownVariableType]
-        MediaIoBaseDownload,  # pyright: ignore[reportUnknownVariableType]
-    )
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload, MediaIoBaseDownload
 
     has_google_api = True
 except ImportError:
@@ -50,7 +41,7 @@ if TYPE_CHECKING:
     else:
         from typing import TypeVar
 
-        Self = TypeVar("Self", bound="GoogleAPI")  # pyright: ignore[reportUnreachable]
+        Self = TypeVar("Self", bound="GoogleAPI")
 
 
 DEFAULT_CHUNK_SIZE = 100 * 1024 * 1024
@@ -81,18 +72,18 @@ def _authenticate(token: Path, client_secrets_file: Path | None, scopes: list[st
     token_env_name = token.name[:-5].replace("-", "_").upper()
     if token_env_name in os.environ:
         info = json.loads(os.environ[token_env_name])
-        credentials = Credentials.from_authorized_user_info(info, scopes=scopes)  # type: ignore[no-untyped-call] # pyright: ignore[reportPossiblyUnboundVariable,reportUnknownMemberType]
+        credentials = Credentials.from_authorized_user_info(info, scopes=scopes)
 
     # load the cached token file if it exists
     if not credentials and token.is_file():
-        credentials = Credentials.from_authorized_user_file(token, scopes=scopes)  # type: ignore[no-untyped-call] # pyright: ignore[reportPossiblyUnboundVariable,reportUnknownMemberType]
+        credentials = Credentials.from_authorized_user_file(token, scopes=scopes)
 
     # if there are no (valid) credentials available then let the user log in
     if not credentials or not credentials.valid:
-        if credentials and credentials.expired and credentials.refresh_token:  # pyright: ignore[reportUnknownMemberType]
+        if credentials and credentials.expired and credentials.refresh_token:
             try:
-                credentials.refresh(Request())  # pyright: ignore[reportUnknownMemberType,reportPossiblyUnboundVariable]
-            except RefreshError as err:  # pyright: ignore[reportPossiblyUnboundVariable,reportUnknownVariableType]
+                credentials.refresh(Request())
+            except RefreshError as err:
                 if token.is_file() and not os.getenv("MSL_IO_RUNNING_TESTS"):
                     yes_no = input(f"RefreshError: {err}\nDelete the token file and re-authenticate (y/N)? ")
                     if yes_no.lower().startswith("y"):
@@ -103,11 +94,12 @@ def _authenticate(token: Path, client_secrets_file: Path | None, scopes: list[st
             if not client_secrets_file:
                 msg = "Must specify the path to a 'client secrets' file as the credentials"
                 raise OSError(msg)
-            flow = InstalledAppFlow.from_client_secrets_file(client_secrets_file, scopes)  # pyright: ignore[reportPossiblyUnboundVariable,reportUnknownVariableType,reportUnknownMemberType]
-            credentials = flow.run_local_server(port=0)  # pyright: ignore[reportUnknownVariableType,reportUnknownMemberType]
+            flow = InstalledAppFlow.from_client_secrets_file(client_secrets_file, scopes)
+            credentials = flow.run_local_server(port=0)
 
         # to_json() returns the result of json.dumps so it serialises the credentials as a string
-        serialised: str = credentials.to_json()  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+        serialised = credentials.to_json()
+        assert isinstance(serialised, str)  # noqa: S101
 
         # save the credentials for the next run
         if token_env_name in os.environ:
@@ -115,9 +107,10 @@ def _authenticate(token: Path, client_secrets_file: Path | None, scopes: list[st
         else:
             # make sure that all parent directories exist before creating the file
             token.parent.mkdir(parents=True, exist_ok=True)
-            _ = token.write_text(serialised)  # pyright: ignore[reportUnknownArgumentType]
+            _ = token.write_text(serialised)
 
-    return credentials  # type: ignore[no-any-return] # pyright: ignore[reportUnknownVariableType]
+    assert isinstance(credentials, Credentials)  # noqa: S101
+    return credentials
 
 
 class GoogleAPI:
@@ -134,11 +127,11 @@ class GoogleAPI:
         read_only: bool,
     ) -> None:
         """Base class for all Google APIs."""
-        name = f"{account}-" if account else ""
+        name = f"{account}-" if account is not None else ""
         readonly = "-readonly" if read_only else ""
         token = MSL_IO_DIR / f"{name}token-{service}{readonly}.json"
         oauth = _authenticate(token, credentials, scopes)
-        self._service: Any = build(service, version, credentials=oauth)  # pyright: ignore[reportPossiblyUnboundVariable]
+        self._service: Any = build(service, version, credentials=oauth)
 
     def __enter__(self: Self) -> Self:  # noqa: PYI019
         """Enter a context manager."""
@@ -269,7 +262,7 @@ class GDrive(GoogleAPI):
             assert name == first["name"], f"{name!r} != {first['name']!r}"  # noqa: S101
             folder_id = first["id"]
 
-        return folder_id
+        return folder_id  # ty: ignore[unsound-return]
 
     def file_id(self, file: PathLike, *, mime_type: str | None = None, folder_id: str | None = None) -> str:
         """Get the ID of a Google Drive file.
@@ -290,7 +283,7 @@ class GDrive(GoogleAPI):
         folder_id = self.folder_id(folders, parent_id=folder_id)
 
         q = f'"{folder_id}" in parents and name="{name}" and trashed=false'
-        if not mime_type:
+        if mime_type is None:
             q += f' and mimeType!="{GDrive.MIME_TYPE_FOLDER}"'
         else:
             q += f' and mimeType="{mime_type}"'
@@ -306,7 +299,7 @@ class GDrive(GoogleAPI):
             msg = f"Not a valid Google Drive file {file!r}"
             raise OSError(msg)
         if len(files) > 1:
-            mime_types = "\n  ".join(f["mimeType"] for f in files)
+            mime_types = "\n  ".join(f["mimeType"] for f in files)  # pyrefly: ignore[unknown-variable-type]
             msg = f"Multiple files exist for {file!r}. Filter by MIME type:\n  {mime_types}"
             raise OSError(msg)
 
@@ -382,7 +375,7 @@ class GDrive(GoogleAPI):
                 supportsAllDrives=True,
             )
             response = request.execute()
-        return response["id"]
+        return response["id"]  # ty: ignore[unsound-return]
 
     def delete(self, file_or_folder_id: str) -> None:
         """Delete a file or a folder.
@@ -445,12 +438,12 @@ class GDrive(GoogleAPI):
         filename = Path(file).name
 
         body = {"name": filename, "parents": [parent_id]}
-        if mime_type:
+        if mime_type is not None:
             body["mimeType"] = mime_type
 
         request = self._files.create(
             body=body,
-            media_body=MediaFileUpload(file, mimetype=mime_type, chunksize=chunk_size, resumable=resumable),  # pyright: ignore[reportPossiblyUnboundVariable]
+            media_body=MediaFileUpload(file, mimetype=mime_type, chunksize=chunk_size, resumable=resumable),
             fields="id",
             supportsAllDrives=True,
         )
@@ -486,7 +479,7 @@ class GDrive(GoogleAPI):
             fields="name",
             supportsAllDrives=True,
         ).execute()
-        filename: str = response["name"]
+        filename = response["name"]
 
         file: BufferedWriter | FileLikeWrite[bytes]
         if save_to is None:
@@ -498,15 +491,15 @@ class GDrive(GoogleAPI):
             file = save_to
 
         request = self._files.get_media(fileId=file_id, supportsAllDrives=True)
-        downloader = MediaIoBaseDownload(file, request, chunksize=chunk_size)  # pyright: ignore[reportPossiblyUnboundVariable,reportUnknownVariableType]
+        downloader = MediaIoBaseDownload(file, request, chunksize=chunk_size)
         done = False
         while not done:
-            status, done = downloader.next_chunk(num_retries=num_retries)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+            status, done = downloader.next_chunk(num_retries=num_retries)
             if callback:
-                callback(status)  # pyright: ignore[reportUnknownArgumentType]
+                callback(status)
 
         if file is not save_to:
-            file.close()
+            _ = file.close()
 
     def path(self, file_or_folder_id: str) -> str:
         """Convert an ID to a path.
@@ -532,7 +525,7 @@ class GDrive(GoogleAPI):
             if len(parents) > 1:
                 msg = "Multiple parents exist. This case has not been handled yet. Contact developers."
                 raise OSError(msg)
-            file_or_folder_id = response["parents"][0]
+            file_or_folder_id = response["parents"][0]  # ty: ignore[unsound-assignment]
         return "/".join(names[::-1])
 
     def move(self, source_id: str, destination_id: str) -> None:
@@ -553,8 +546,8 @@ class GDrive(GoogleAPI):
         params = {"fileId": source_id, "supportsAllDrives": True}
         try:
             self._files.update(addParents=destination_id, **params).execute()
-        except HttpError as e:  # pyright: ignore[reportPossiblyUnboundVariable,reportUnknownVariableType]
-            if "exactly one parent" not in str(e):  # pyright: ignore[reportUnknownArgumentType]
+        except HttpError as e:
+            if "exactly one parent" not in str(e):
                 raise
 
             # Handle the following error:
@@ -599,7 +592,7 @@ class GDrive(GoogleAPI):
             supportsAllDrives=True,
             body={
                 "name": name,
-                "parents": [folder_id] if folder_id else None,
+                "parents": None if folder_id is None else [folder_id],
             },
         ).execute()
         return str(response["id"])
@@ -660,8 +653,7 @@ class GDrive(GoogleAPI):
         restrictions = response.get("contentRestrictions")
         if not restrictions:
             return False
-        r: bool = restrictions[0]["readOnly"]
-        return r
+        return bool(restrictions[0]["readOnly"])
 
 
 class GValueOption(Enum):
@@ -1038,7 +1030,7 @@ class GSheets(GoogleAPI):
         """
         request = self._spreadsheets.get(spreadsheetId=spreadsheet_id)
         response = request.execute()
-        return tuple(r["properties"]["title"] for r in response["sheets"])
+        return tuple(str(r["properties"]["title"]) for r in response["sheets"])
 
     def values(  # noqa: PLR0913
         self,
@@ -1088,7 +1080,7 @@ class GSheets(GoogleAPI):
             )
             .execute()
         )
-        return response.get("values", [[]])  # type: ignore[no-any-return]
+        return response.get("values", [[]])  # pyrefly: ignore[no-any-return-explicit]
 
     def cells(self, spreadsheet_id: str, ranges: str | list[str] | None = None) -> dict[str, list[list[GCell]]]:  # noqa: C901
         """Return cells from a spreadsheet.
@@ -1173,7 +1165,7 @@ class GSheets(GoogleAPI):
             raise OverflowError(msg) from None
 
     def _get_range(self, sheet: str | None, cells: str | None, spreadsheet_id: str) -> str:
-        if not sheet:
+        if sheet is None:
             names = self.sheet_names(spreadsheet_id)
             if len(names) != 1:
                 sheets = ", ".join(repr(n) for n in names)
@@ -1182,7 +1174,7 @@ class GSheets(GoogleAPI):
         else:
             _range = sheet
 
-        if cells:
+        if cells is not None:
             _range += f"!{cells}"
 
         return _range
@@ -1194,7 +1186,7 @@ class GSheets(GoogleAPI):
             return [[values]]
         if values and not isinstance(values[0], (list, tuple)):
             return [values]
-        return values  # pyright: ignore[reportUnknownVariableType]
+        return values
 
 
 @dataclass
@@ -1227,7 +1219,8 @@ class Profile:
 
     def __getitem__(self, item: str) -> str | int:
         """Gmail.profile() used to return a dict, treat the dataclass like a read-only dict."""
-        value: str | int = getattr(self, item)
+        value = getattr(self, item)
+        assert isinstance(value, (str, int))  # noqa: S101
         return value
 
 
@@ -1323,7 +1316,7 @@ class GMail(GoogleAPI):
         for i in range(len(recipients)):
             if recipients[i] == "me":
                 if self._my_email_address is None:
-                    self._my_email_address = str(self.profile()["email_address"])
+                    self._my_email_address = self.profile()["email_address"]
                 recipients[i] = self._my_email_address
 
         msg = MIMEMultipart()

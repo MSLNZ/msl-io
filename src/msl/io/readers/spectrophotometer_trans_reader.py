@@ -19,7 +19,7 @@ class RegularTransmittanceReader(Reader):
     """Reader for Trans files from Light Standards at MSL."""
 
     @staticmethod
-    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # noqa: ARG004
+    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # ty: ignore[missing-override-decorator]  # noqa: ARG004
         """Checks if the file extension is `.dat` and the filename starts with `Trans_`.
 
         Args:
@@ -29,7 +29,7 @@ class RegularTransmittanceReader(Reader):
         filename = get_basename(file)
         return filename.startswith("Trans_") and filename.endswith((".dat", ".DAT"))
 
-    def read(self, **kwargs: Any) -> None:  # noqa: ARG002, C901, PLR0915
+    def read(self, **kwargs: Any) -> None:  # ty: ignore[missing-override-decorator]  # noqa: ARG002, C901, PLR0915
         """Reads the data in the corresponding `.log` and `.celsius` files.
 
         Args:

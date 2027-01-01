@@ -69,7 +69,7 @@ def checksum(
     try:
         return _hash.hexdigest()
     except TypeError:
-        return _hash.hexdigest(shake_length)  # pyright: ignore[reportCallIssue,reportUnknownVariableType]
+        return _hash.hexdigest(shake_length)
 
 
 def copy(
@@ -124,7 +124,7 @@ def is_admin() -> bool:
     import ctypes  # noqa: PLC0415
 
     try:
-        is_admin: int = ctypes.windll.shell32.IsUserAnAdmin()
+        is_admin = int(ctypes.windll.shell32.IsUserAnAdmin())
     except AttributeError:
         if sys.platform != "win32":
             return os.geteuid() == 0
@@ -525,7 +525,7 @@ def get_lines(  # noqa: C901, PLR0912
                 result = [line.rstrip() for line in f]
         else:
             position = file.tell()
-            result = [line.rstrip() for line in file]  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
+            result = [line.rstrip() for line in file]  # pyrefly: ignore[bad-assignment]  # ty: ignore[invalid-assignment]
             _ = file.seek(position)
 
         if len(lines) == 1:
@@ -547,11 +547,11 @@ def get_lines(  # noqa: C901, PLR0912
                 result = [line.rstrip() for line in itertools.islice(f, *lines)]
         else:
             position = file.tell()
-            result = [line.rstrip() for line in itertools.islice(file, *lines)]  # type: ignore[attr-defined]  # pyright: ignore[reportAssignmentType]
+            result = [line.rstrip() for line in itertools.islice(file, *lines)]  # pyrefly: ignore[bad-assignment]  # ty: ignore[invalid-assignment]
             _ = file.seek(position)
 
     if remove_empty_lines:
-        return [line for line in result if line]  # type: ignore[return-value]  # pyright: ignore[reportReturnType]
+        return [line for line in result if line]  # pyrefly: ignore[bad-return]  # ty: ignore[invalid-explicit-return]
     return result
 
 
@@ -680,7 +680,8 @@ class GitHead:
 
     def __getitem__(self, item: str) -> str | datetime:
         """git_head() used to return a dict, treat the dataclass like a read-only dict."""
-        value: str | datetime = getattr(self, item)
+        value = getattr(self, item)
+        assert isinstance(value, (str, datetime))  # noqa: S101
         return value
 
 
@@ -771,8 +772,8 @@ def run_as_admin(  # noqa: C901, PLR0912, PLR0913, PLR0915
     if is_admin():
         if not args:
             assert executable is not None  # noqa: S101
-            return process(executable, cwd=cwd, stderr=stderr, **kwargs)  # pyright: ignore[reportUnknownVariableType]
-        return process(args, executable=executable, cwd=cwd, stderr=stderr, **kwargs)  # pyright: ignore[reportUnknownVariableType]
+            return process(executable, cwd=cwd, stderr=stderr, **kwargs)
+        return process(args, executable=executable, cwd=cwd, stderr=stderr, **kwargs)
 
     exe = "" if executable is None else subprocess.list2cmdline([os.fsdecode(executable)])
 
@@ -783,7 +784,7 @@ def run_as_admin(  # noqa: C901, PLR0912, PLR0913, PLR0915
             command = ["sudo", exe, os.fsdecode(args)]
         else:
             command = ["sudo", exe, *list(map(os.fsdecode, args))]
-        return process(command, cwd=cwd, stderr=stderr, **kwargs)  # pyright: ignore[reportUnknownVariableType]
+        return process(command, cwd=cwd, stderr=stderr, **kwargs)
 
     # Windows is more complicated
 
@@ -848,7 +849,7 @@ def run_as_admin(  # noqa: C901, PLR0912, PLR0913, PLR0915
     from ctypes.wintypes import DWORD, HANDLE, HINSTANCE, HKEY, HWND, INT, LPCWSTR, ULONG  # noqa: PLC0415
 
     class ShellExecuteInfoW(ctypes.Structure):
-        _fields_ = (  # pyright: ignore[reportUnannotatedClassAttribute]
+        _fields_ = (
             ("cbSize", DWORD),
             ("fMask", ULONG),
             ("hwnd", HWND),

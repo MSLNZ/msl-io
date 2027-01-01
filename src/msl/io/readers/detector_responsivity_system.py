@@ -21,7 +21,7 @@ class DRSReader(Reader):
     """Reader for the Detector Responsivity System in MSL Light Standards."""
 
     @staticmethod
-    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # noqa: ARG004
+    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # ty: ignore[missing-override-decorator]  # noqa: ARG004
         """Checks if the first line starts with `DRS` and ends with `Shindo`.
 
         Args:
@@ -40,24 +40,24 @@ class DRSReader(Reader):
 
         return line.startswith(("DRS", '"DRS')) and line.endswith(("Shindo", 'Shindo"'))
 
-    def read(self, **kwargs: Any) -> None:  # noqa: ARG002
+    def read(self, **kwargs: Any) -> None:  # ty: ignore[missing-override-decorator]  # noqa: ARG002
         """Reads the `.DAT` and corresponding `.LOG` file.
 
         Args:
             kwargs: All keyword arguments are ignored.
         """
-        self._default_alias: dict[str, str] = {"l(nm)": "wavelength"}
+        self._default_alias: dict[str, str] = {"l(nm)": "wavelength"}  # pyrefly: ignore[implicitly-defined-attribute]
 
         assert isinstance(self.file, str)  # noqa: S101
-        self._lines_dat: list[str] = get_lines(self.file, remove_empty_lines=True)
-        self._num_lines_dat: int = len(self._lines_dat)
+        self._lines_dat: list[str] = get_lines(self.file, remove_empty_lines=True)  # pyrefly: ignore[implicitly-defined-attribute]
+        self._num_lines_dat: int = len(self._lines_dat)  # pyrefly: ignore[implicitly-defined-attribute]
 
-        self._lines_log: list[str] = get_lines(self.file[:-3] + "LOG", remove_empty_lines=True)
-        self._num_lines_log: int = len(self._lines_log)
+        self._lines_log: list[str] = get_lines(self.file[:-3] + "LOG", remove_empty_lines=True)  # pyrefly: ignore[implicitly-defined-attribute]
+        self._num_lines_log: int = len(self._lines_log)  # pyrefly: ignore[implicitly-defined-attribute]
 
         num_runs = 0
-        self._index_dat: int = 0
-        self._index_log: int = 0
+        self._index_dat: int = 0  # pyrefly: ignore[implicitly-defined-attribute]
+        self._index_log: int = 0  # pyrefly: ignore[implicitly-defined-attribute]
         while self._index_dat < self._num_lines_dat:
             if "DRS" in self._lines_dat[self._index_dat]:
                 num_runs += 1
@@ -131,8 +131,8 @@ class DRSReader(Reader):
         assert self._lines_log[self._index_log].startswith("Numbers of"), self._lines_log[self._index_log]  # noqa: S101
         # the info about the devices under test
         self._index_log += 1
-        meta["devices"] = {}
-        self._names: list[str] = [dev.strip().upper() for dev in self._lines_log[self._index_log].split("\t") if dev]
+        meta["devices"] = {}  # pyrefly: ignore[implicit-any-empty-container]
+        self._names: list[str] = [dev.strip().upper() for dev in self._lines_log[self._index_log].split("\t") if dev]  # pyrefly: ignore[implicitly-defined-attribute]
         if self._names[0].endswith("I"):
             skip = 1
             self._names = self._names[1:]

@@ -20,7 +20,7 @@ class JSONReader(Reader):
     """Read a file that was created by [JSONWriter][msl.io.writers.json_.JSONWriter]."""
 
     @staticmethod
-    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:
+    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # ty: ignore[missing-override-decorator]
         """Checks if the file was created by [JSONWriter][msl.io.writers.json_.JSONWriter].
 
         Args:
@@ -40,7 +40,7 @@ class JSONReader(Reader):
             text = text.encode()
         return text == b"MSL JSONWriter"
 
-    def read(self, **kwargs: Any) -> None:  # noqa: C901
+    def read(self, **kwargs: Any) -> None:  # ty: ignore[missing-override-decorator]  # noqa: C901
         """Read the file that was created by [JSONWriter][msl.io.writers.json_.JSONWriter].
 
         Args:
@@ -55,9 +55,9 @@ class JSONReader(Reader):
         }
 
         if isinstance(self.file, str):
-            with open(self.file, mode="rt", **open_kwargs) as fp:  # noqa: PTH123, UP015
-                _ = fp.readline()  # skip the first line
-                dict_ = json.loads(fp.read(), **kwargs)
+            with open(self.file, mode="rt", **open_kwargs) as fp:  # pyrefly: ignore[unknown-variable-type]  # noqa: PTH123, UP015
+                _ = fp.readline()  # skip the first line  # pyrefly: ignore[unknown-attribute-access, unknown-variable-type]
+                dict_ = json.loads(fp.read(), **kwargs)  # pyrefly: ignore[unknown-argument-type, unknown-attribute-access]
         else:
             _ = self.file.readline()  # skip the first line
             data = self.file.read()
@@ -72,22 +72,22 @@ class JSONReader(Reader):
                     group.metadata[key] = value
                 elif "dtype" in value and "data" in value:  # Dataset
                     kws: dict[str, Any] = {}
-                    for d_key, d_val in value.items():  # pyright: ignore[reportUnknownVariableType]
+                    for d_key, d_val in value.items():  # pyrefly: ignore[unknown-variable-type]
                         if d_key == "data":
                             pass  # handled in the 'dtype' check
                         elif d_key == "dtype":
                             if isinstance(d_val, list):
                                 kws["data"] = np.asarray(
-                                    [tuple(row) for row in value["data"]],  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
-                                    dtype=[tuple(item) for item in d_val],  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
+                                    [tuple(row) for row in value["data"]],  # pyrefly: ignore[unknown-argument-type, unknown-variable-type]
+                                    dtype=[tuple(item) for item in d_val],  # pyrefly: ignore[unknown-argument-type, unknown-variable-type]
                                 )
                             else:
-                                kws["data"] = np.asarray(value["data"], dtype=d_val)  # pyright: ignore[reportUnknownArgumentType]
+                                kws["data"] = np.asarray(value["data"], dtype=d_val)  # pyrefly: ignore[unknown-argument-type]
                         else:  # Metadata
-                            kws[d_key] = d_val
+                            kws[d_key] = d_val  # pyrefly: ignore[unknown-argument-type]
                     _ = group.create_dataset(key, **kws)
                 else:  # use recursion to create a sub-Group
-                    create_group(group, key, value)  # pyright: ignore[reportUnknownArgumentType]
+                    create_group(group, key, value)
 
         # create the root group
         create_group(None, "", dict_)

@@ -71,7 +71,7 @@ jobs:
         run: uv run -- ruff check --force-exclude --no-fix .
       - name: Formatting
         run: uv run -- ruff format --force-exclude --check .
-      - name: Typing:BasedPyright
-        run: uv run -- basedpyright .
-      - name: Typing:MyPy
-        run: uv run -- mypy .
+      - name: Typing:pyrefly
+        run: uv run -- pyrefly check .
+      - name: Typing:ty
+        run: uv run -- ty check .

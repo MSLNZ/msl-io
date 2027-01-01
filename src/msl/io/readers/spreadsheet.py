@@ -166,7 +166,7 @@ class Spreadsheet(ABC):
         letters, numbers = match.groups()
         row = max(0, int(numbers) - 1) if numbers else None
         uppercase = string.ascii_uppercase
-        col = sum((26**i) * (1 + uppercase.index(c)) for i, c in enumerate(letters[::-1]))
+        col: int = sum((26**i) * (1 + uppercase.index(c)) for i, c in enumerate(letters[::-1]))
         return row, col - 1
 
 

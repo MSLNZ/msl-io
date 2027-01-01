@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     else:
         from typing import TypeVar
 
-        Self = TypeVar("Self", bound="Writer")  # pyright: ignore[reportUnreachable]
+        Self = TypeVar("Self", bound="Writer")
 
 
 logger = logging.getLogger(__package__)
@@ -45,7 +45,7 @@ class Root(Group):
         super().__init__(name="/", parent=None, read_only=False, **metadata)
         self._root_file: PathLike | ReadLike | WriteLike | None = file
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation of the Root."""
         b = get_basename(self._root_file) if self._root_file is not None else "None"
         g = len(list(self.groups()))

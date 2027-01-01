@@ -6,12 +6,10 @@ from datetime import datetime
 
 import pytest
 from google.auth.exceptions import RefreshError
-from googleapiclient.errors import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]
-    HttpError,  # pyright: ignore[reportUnknownVariableType]
-)
+from googleapiclient.errors import HttpError
 
 from msl.io.google_api import GDrive
-from msl.io.readers.gsheets import GSheetsReader, _google_file_id_regex  # pyright: ignore[reportPrivateUsage]
+from msl.io.readers.gsheets import GSheetsReader, _google_file_id_regex
 
 dr: GDrive | None
 try:
@@ -41,7 +39,7 @@ def test_raises() -> None:
     with pytest.raises(ValueError, match=r"A sheet named 'A1' is not in"):
         _ = GSheetsReader(table_gsheet_id, account="testing").read(sheet="A1")
 
-    with pytest.raises(HttpError):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(HttpError):
         _ = GSheetsReader(table_gsheet_id, account="testing").read(sheet="SheetA1")
 
     with pytest.raises(ValueError, match=r"The `merged` argument must be False"):

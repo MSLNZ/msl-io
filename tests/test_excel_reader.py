@@ -31,7 +31,7 @@ def test_raises() -> None:
 def test_on_demand_default() -> None:
     file = Path(__file__).parent / "samples" / "table.xlsx"
     excel = ExcelReader(file)
-    assert excel._workbook.on_demand is True  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    assert excel._workbook.on_demand is True  # pyrefly: ignore[protected-access]  # noqa: SLF001
 
 
 def test_sheet_names_xls() -> None:
@@ -54,7 +54,7 @@ def test_read(on_demand: bool, extension: str) -> None:  # noqa: FBT001, PLR0915
     has_large_sheet = extension == "xlsx"
     file = Path(__file__).parent / "samples" / f"table.{extension}"
     excel = ExcelReader(file, on_demand=on_demand)
-    assert excel._workbook.on_demand is on_demand  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    assert excel._workbook.on_demand is on_demand  # pyrefly: ignore[protected-access]  # noqa: SLF001
     values = [
         ("timestamp", "val1", "uncert1", "val2", "uncert2"),
         (datetime(2019, 9, 11, 14, 6, 55), -0.505382, 0.000077, 0.501073, 0.000079),  # noqa: DTZ001
@@ -147,7 +147,7 @@ def test_read(on_demand: bool, extension: str) -> None:  # noqa: FBT001, PLR0915
     assert excel.read("A:E", sheet="BH11") == [tuple(None for _ in range(5)) for _ in range(21)]
     new = [tuple(None for _ in range(6))]
     for row in values:
-        new.append((None, *row))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]  # noqa: PERF401
+        new.append((None, *row))  # pyrefly: ignore[bad-argument-type]  # noqa: PERF401
     assert excel.read("BG10:BM22", sheet="BH11") == new
     assert excel.read("BK20:BL21", sheet="BH11") == [row[-2:] for row in values[-2:]]
     assert excel.read("J1:M10", sheet="A1") == []

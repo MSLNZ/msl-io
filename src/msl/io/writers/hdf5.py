@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, no_type_check
 import numpy as np
 
 try:
-    import h5py  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
+    import h5py
 except ImportError:
     has_h5py = False
 else:
@@ -18,7 +18,6 @@ from msl.io.node import Group
 from msl.io.utils import is_file_readable
 
 if TYPE_CHECKING:
-    from io import BufferedIOBase
     from typing import Any
 
     from msl.io.typing import PathLike, WriteLike
@@ -41,7 +40,7 @@ class HDF5Writer(Writer):
         This Writer requires the [h5py](https://www.h5py.org/){:target="_blank"} package to be installed.
     """
 
-    def write(  # noqa: C901, PLR0912, PLR0915
+    def write(  # ty: ignore[missing-override-decorator]  # noqa: C901, PLR0912, PLR0915
         self, file: PathLike | WriteLike | None = None, root: Group | None = None, **kwargs: Any
     ) -> None:
         """Write to a [HDF5](https://www.hdfgroup.org/){:target="_blank"} file.
@@ -63,14 +62,14 @@ class HDF5Writer(Writer):
 
         if file is None:
             file = self.file
-        if not file:
+        if file is None:
             msg = "You must specify a file to write the root to"
             raise ValueError(msg)
 
         if root is None:
             root = self
-        elif not isinstance(root, Group):  # pyright: ignore[reportUnnecessaryIsInstance]
-            msg = "The root parameter must be a Group object"  # type: ignore[unreachable]  # pyright: ignore[reportUnreachable]
+        elif not isinstance(root, Group):
+            msg = "The root parameter must be a Group object"
             raise TypeError(msg)
 
         if "mode" not in kwargs:
@@ -118,7 +117,7 @@ class HDF5Writer(Writer):
             }
 
         @no_type_check
-        def h5_open(f: BufferedIOBase) -> None:
+        def h5_open(f: WriteLike) -> None:
             with h5py.File(f, **kwargs) as h5:
                 h5.attrs.update(**meta_to_dict(root.metadata))
                 for name, value in root.items():

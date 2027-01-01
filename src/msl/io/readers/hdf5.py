@@ -5,7 +5,7 @@ from io import BufferedIOBase
 from typing import TYPE_CHECKING, no_type_check
 
 try:
-    import h5py  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
+    import h5py
 except ImportError:
     has_h5py = False
 else:
@@ -32,7 +32,7 @@ class HDF5Reader(Reader):
     """
 
     @staticmethod
-    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # noqa: ARG004
+    def can_read(file: ReadLike | str, **kwargs: Any) -> bool:  # ty: ignore[missing-override-decorator]  # noqa: ARG004
         r"""Checks if the file has the [HDF5 signature]{:target="_blank"}.
 
         [HDF5 signature]: https://support.hdfgroup.org/documentation/hdf5/latest/_f_m_t11.html#subsec_fmt11_boot_super
@@ -48,7 +48,7 @@ class HDF5Reader(Reader):
             return get_bytes(file, 8) == b"\x89HDF\r\n\x1a\n"
         return False
 
-    def read(self, **kwargs: Any) -> None:
+    def read(self, **kwargs: Any) -> None:  # ty: ignore[missing-override-decorator]
         """Reads the [HDF5](https://www.hdfgroup.org/) file.
 
         Args:

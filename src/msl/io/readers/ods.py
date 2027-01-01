@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from zipfile import ZipFile
 
 try:
-    import defusedxml.ElementTree as ET  # type: ignore[import-untyped]  # pyright: ignore[reportMissingModuleSource]  # noqa: N817
+    import defusedxml.ElementTree as ET  # ty: ignore[import-not-found]  # noqa: N817
 except ImportError:
     from xml.etree import ElementTree as ET
 
@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     else:
         from typing import TypeVar
 
-        Self = TypeVar("Self", bound="ODSReader")  # pyright: ignore[reportUnreachable]
+        Self = TypeVar("Self", bound="ODSReader")
 
 
 class ODSReader(Spreadsheet):
@@ -78,13 +78,13 @@ class ODSReader(Spreadsheet):
         if ext == ".ods":
             with ZipFile(f) as z:
                 try:
-                    content = ET.XML(z.read("content.xml"))
+                    content = ET.XML(z.read("content.xml"))  # ty: ignore[unsound-assignment]
                 except SyntaxError as e:
                     e.msg += "\nThe ODS file might be password protected (which is not supported)"
                     raise
         elif ext == ".fods":
             with open(f, mode="rb") as fp:  # noqa: PTH123
-                content = ET.XML(fp.read())
+                content = ET.XML(fp.read())  # ty: ignore[unsound-assignment]
         else:
             msg = f"Unsupported OpenDocument Spreadsheet file extension {ext!r}"
             raise ValueError(msg)
@@ -107,7 +107,7 @@ class ODSReader(Spreadsheet):
         self._spans.clear()
         self._row_data.clear()
 
-    def read(  # noqa: C901, PLR0912, PLR0913
+    def read(  # ty: ignore[missing-override-decorator]  # noqa: C901, PLR0912, PLR0913
         self,
         cells: str | None = None,
         sheet: str | None = None,
@@ -178,7 +178,7 @@ class ODSReader(Spreadsheet):
 
         ```
         """
-        if not sheet:
+        if sheet is None:
             names = self.sheet_names()
             if len(names) == 1:
                 name = names[0]
@@ -251,7 +251,7 @@ class ODSReader(Spreadsheet):
         num_rows = sum(1 for _ in self._rows(table, 0, sys.maxsize - 1))
         return (num_rows, num_cols)
 
-    def sheet_names(self) -> tuple[str, ...]:
+    def sheet_names(self) -> tuple[str, ...]:  # ty: ignore[missing-override-decorator]
         """Get the names of all sheets in the OpenDocument Spreadsheet.
 
         Returns:

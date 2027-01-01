@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from msl.io import utils
-from msl.io.utils import _GMailConfig, _prepare_email, _SMTPConfig  # pyright: ignore[reportPrivateUsage]
+from msl.io.utils import _GMailConfig, _prepare_email, _SMTPConfig
 
 
 def test_search() -> None:
@@ -159,11 +159,11 @@ def test_checksum() -> None:
 
     # invalid file type
     with pytest.raises(AttributeError):
-        _ = utils.checksum(None)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = utils.checksum(None)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(AttributeError):
-        _ = utils.checksum(bytearray(b"data"))  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = utils.checksum(bytearray(b"data"))  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(AttributeError):
-        _ = utils.checksum(memoryview(b"data"))  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = utils.checksum(memoryview(b"data"))  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     # unsupported algorithm
     with pytest.raises(ValueError, match=r"unsupported"):
@@ -371,11 +371,11 @@ def test_is_file_readable() -> None:
     assert not utils.is_file_readable(__file__ + "py")
 
     # Not a PathLike object
-    assert not utils.is_file_readable(None)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
-    assert not utils.is_file_readable({})  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+    assert not utils.is_file_readable(None)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
+    assert not utils.is_file_readable({})  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     with pytest.raises(TypeError):
-        _ = utils.is_file_readable(None, strict=True)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = utils.is_file_readable(None, strict=True)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     with pytest.raises(OSError, match=r"does-not-exist.txt"):
         _ = utils.is_file_readable("does-not-exist.txt", strict=True)
@@ -392,11 +392,11 @@ def test_is_dir_accessible() -> None:
     assert not utils.is_dir_accessible(__file__)
 
     # Not a PathLike object
-    assert not utils.is_dir_accessible(None)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
-    assert not utils.is_dir_accessible({})  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+    assert not utils.is_dir_accessible(None)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
+    assert not utils.is_dir_accessible({})  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     with pytest.raises(TypeError):
-        _ = utils.is_dir_accessible(None, strict=True)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = utils.is_dir_accessible(None, strict=True)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     with pytest.raises(OSError, match=r"test_utils\.py"):
         _ = utils.is_dir_accessible(__file__, strict=True)

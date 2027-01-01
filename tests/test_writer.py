@@ -12,7 +12,7 @@ def test_set_root() -> None:  # noqa: PLR0915
     assert len(writer.metadata) == 0
 
     with pytest.raises(AttributeError):
-        writer.set_root("root")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        writer.set_root("root")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     # set an empty root is okay
     writer.set_root(root)
@@ -98,11 +98,11 @@ def test_set_root() -> None:  # noqa: PLR0915
     assert writer.metadata.three == 3
 
     # an empty Dataset is okay to pass as an argument but type checkers will complain
-    writer.set_root(d4)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+    writer.set_root(d4)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     # a non-empty Dataset is not ok
     with pytest.raises(TypeError, match=r"Group object"):
-        writer.set_root(d5)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        writer.set_root(d5)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     # pass in a Group instead of a Root
     assert isinstance(root.x, Group)

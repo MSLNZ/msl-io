@@ -65,8 +65,8 @@ test = [
     "pytest-cov>=6.2.1",
 ]
 type = [
-    "basedpyright>=1.29.4",
-    "mypy>=1.16.1",
+    "pyrefly>=1.5.3",
+    "ty>=1.5.0",
 ]
 dev = [
     {include-group = "doc"},
@@ -128,43 +128,22 @@ include_namespace_packages = true
 directory = ".cache/coverage"
 title = "MSL-IO coverage report"
 
-[tool.mypy]
-cache_dir = ".cache/mypy"
-platform = "win32"  # required since using ctypes windll in utils.py
-exclude = [
-    "src/msl/io/readers/_xlrd",
-]
-strict = true
-strict_bytes = true
-mypy_path = "src"
-namespace_packages = true
-explicit_package_bases = true
-allow_redefinition = false
-allow_untyped_globals = false
-disallow_any_decorated = true
-disallow_any_explicit = false # true
-disallow_any_expr = false # true
-disallow_any_unimported = true
-ignore_missing_imports = false
-implicit_optional = false
-local_partial_types = true
-scripts_are_modules = true
-warn_no_return = true
-warn_unreachable = true
+[tool.pyrefly]
+preset = "all"
+project-excludes = ["**/src/msl/io/readers/_xlrd*"]
+python-platform = "win32"
+search-path = ["."]
 
-[tool.basedpyright]
-failOnWarnings = true
-typeCheckingMode = "recommended"
-useLibraryCodeForTypes = false
-exclude = [
-    "**/.*",
-    "**/__pycache__",
-    "**/_version.py",
-    "src/msl/io/readers/_xlrd",
-]
-reportAny = false
-reportExplicitAny = false
-reportImplicitOverride = false
+[tool.pyrefly.errors]
+explicit-any = "ignore"
+explicit-any-use = "ignore"
+implicit-bool = "ignore"
+missing-override-decorator = "ignore"  # ty catches these
+partially-unknown-type = "ignore"  # lots of numpy warnings
+
+[tool.ty.rules]
+all = "error"
+truthiness-test-of-none-union = "ignore"
 
 [tool.ty.src]
 exclude = [

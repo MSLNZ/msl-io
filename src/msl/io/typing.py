@@ -1,6 +1,5 @@
 """Custom type annotations."""
 
-# pyright: reportGeneralTypeIssues=false
 from __future__ import annotations
 
 import array
@@ -8,7 +7,7 @@ import mmap
 import os
 import sys
 from collections.abc import Iterator, Sequence
-from typing import Any, Protocol, SupportsIndex, TypeVar, Union  # pyright: ignore[reportDeprecated]
+from typing import Any, Protocol, SupportsIndex, TypeVar, Union
 
 from numpy import generic
 from numpy.typing import NDArray
@@ -19,26 +18,26 @@ if sys.version_info >= (3, 10):
     from types import EllipsisType
 else:
     # Rely on builtins.ellipsis
-    EllipsisType = ellipsis  # pyright: ignore[reportUnreachable] # noqa: F821
+    EllipsisType = ellipsis  # noqa: F821
 
 if sys.version_info >= (3, 12):
     from collections.abc import Buffer as _Buffer
 else:
-    _Buffer = Union[bytes, bytearray, memoryview, array.array[Any], mmap.mmap, NDArray[Any], generic]  # pyright: ignore[reportUnreachable]
+    _Buffer = Union[bytes, bytearray, memoryview, array.array[Any], mmap.mmap, NDArray[Any], generic]
 
 Buffer = _Buffer
 """Object exposing the [buffer protocol][bufferobjects]{:target="_blank"}."""
 
-PathLike = Union[str, bytes, os.PathLike[str], os.PathLike[bytes]]  # pyright: ignore[reportDeprecated]
+PathLike = Union[str, bytes, os.PathLike[str], os.PathLike[bytes]]
 """A [path-like object][]{:target="_blank"}."""
 
-ShapeLike = Union[SupportsIndex, Sequence[SupportsIndex]]  # pyright: ignore[reportDeprecated]
+ShapeLike = Union[SupportsIndex, Sequence[SupportsIndex]]
 """Anything that can be coerced to a shape tuple for an [ndarray][numpy.ndarray]{:target="_blank"}."""
 
-ToIndex = Union[SupportsIndex, slice, EllipsisType, None]  # pyright: ignore[reportDeprecated]
+ToIndex = Union[SupportsIndex, slice, EllipsisType, None]
 r"""Anything that can be used as the `key` for [numpy.ndarray.\_\_setitem\_\_][]{:target="_blank"}."""
 
-ToIndices = Union[ToIndex, tuple[ToIndex, ...]]  # pyright: ignore[reportDeprecated]
+ToIndices = Union[ToIndex, tuple[ToIndex, ...]]
 r"""Anything that can be used as the `key` for [numpy.ndarray.\_\_setitem\_\_][]{:target="_blank"}."""
 
 T_co = TypeVar("T_co", str, bytes, covariant=True)
@@ -74,7 +73,7 @@ class FileLikeRead(Iterator[T_co], Protocol[T_co]):
         ...
 
 
-ReadLike = Union[FileLikeRead[str], FileLikeRead[bytes]]  # pyright: ignore[reportDeprecated]
+ReadLike = Union[FileLikeRead[str], FileLikeRead[bytes]]
 """A [file-like object][]{:target="_blank"} for reading [str][]{:target="_blank"} or [bytes][]{:target="_blank"}."""
 
 
@@ -95,7 +94,7 @@ class FileLikeWrite(Protocol[T_contra]):
         ...
 
 
-WriteLike = Union[FileLikeWrite[str], FileLikeWrite[bytes]]  # pyright: ignore[reportDeprecated]
+WriteLike = Union[FileLikeWrite[str], FileLikeWrite[bytes]]
 """A [file-like object][]{:target="_blank"} for writing [str][]{:target="_blank"} or [bytes][]{:target="_blank"}."""
 
 

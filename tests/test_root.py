@@ -52,7 +52,7 @@ def test_create_group() -> None:
 
     # must specify a name for the group
     with pytest.raises(TypeError):
-        root.create_group(read_only=True)  # type: ignore[call-arg]  # pyright: ignore[reportCallIssue]
+        _ = root.create_group(read_only=True)  # pyrefly: ignore[missing-argument]  # ty: ignore[missing-argument]
 
     assert not root.read_only
     assert not root.metadata.read_only
@@ -121,7 +121,7 @@ def test_create_dataset() -> None:  # noqa: PLR0915
 
     # must specify a name for the dataset
     with pytest.raises(TypeError):
-        root.create_dataset()  # type: ignore[call-arg]  # pyright: ignore[reportCallIssue]
+        _ = root.create_dataset()  # pyrefly: ignore[missing-argument]  # ty: ignore[missing-argument]
 
     assert not root.read_only
     assert not root.metadata.read_only
@@ -245,10 +245,10 @@ def test_accessing_subgroups_sub_datasets() -> None:  # noqa: PLR0915
     assert root.a.b.c is root["a"]["b"]["c"]
     assert root.a.b.c.d is root["a"]["b"]["c"]["d"]
     assert isinstance(root.a.b.c, Group)
-    assert root.a.b.c.d.d2 is root["a"]["b"]["c"]["d"]["d2"]
-    assert root.a.b.c.d.d3 is root["a"]["b"]["c"]["d"]["d3"]
+    assert root.a.b.c.d.d2 is root["a"]["b"]["c"]["d"]["d2"]  # pyrefly: ignore[missing-attribute]
+    assert root.a.b.c.d.d3 is root["a"]["b"]["c"]["d"]["d3"]  # pyrefly: ignore[missing-attribute]
 
-    assert root["a"].b["c"].d is root["/a/b/c/d"]  # type: ignore[union-attr]  # pyright: ignore[reportUnknownMemberType,reportAttributeAccessIssue]
+    assert root["a"].b["c"].d is root["/a/b/c/d"]  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-union-attribute]
 
     assert root.a.d1 is a["d1"]
     assert root.a.b is a["b"]
@@ -331,7 +331,7 @@ def test_read_only_propagates() -> None:  # noqa: PLR0915
     root.read_only = True
     assert root.read_only
     assert root.metadata.read_only
-    assert g1.read_only  # type: ignore[unreachable]
+    assert g1.read_only
     assert g1.metadata.read_only
     assert d1.read_only
     assert d1.metadata.read_only
@@ -439,7 +439,7 @@ def test_delete_vertex() -> None:  # noqa: PLR0915
         del root.g2
 
     with pytest.raises(ValueError, match=r"read-only"):  # read-only mode
-        del root.g2.c.cd1  # pyright: ignore[reportAttributeAccessIssue]
+        del root.g2.c.cd1  # pyrefly: ignore[missing-attribute]
 
     assert "/g1" in root
     assert "/g2" in root
@@ -473,7 +473,7 @@ def test_delete_vertex() -> None:  # noqa: PLR0915
         del root.g2
 
     with pytest.raises(ValueError, match=r"read-only"):  # read-only mode
-        del root.g2.c.cg3  # pyright: ignore[reportAttributeAccessIssue]
+        del root.g2.c.cg3  # pyrefly: ignore[missing-attribute]
 
     root.read_only = False
 
@@ -487,7 +487,7 @@ def test_delete_vertex() -> None:  # noqa: PLR0915
     assert "/g2/c/cg3" in root
     assert "/g3" in root
 
-    del root["g2"]["c"]["cg3"]  # type: ignore[union-attr]  # pyright: ignore[reportIndexIssue]
+    del root["g2"]["c"]["cg3"]  # pyrefly: ignore[unsupported-operation]  # ty: ignore[not-subscriptable]
     assert "/g2" in root
     assert "/g2/b" in root
     assert "/g2/c" in root
@@ -496,7 +496,7 @@ def test_delete_vertex() -> None:  # noqa: PLR0915
     assert "/g2/c/cg3" not in root
     assert "/g3" in root
 
-    del root.g2.b  # pyright: ignore[reportAttributeAccessIssue]
+    del root.g2.b  # pyrefly: ignore[missing-attribute]
     assert "/g2" in root
     assert "/g2/b" not in root
     assert "/g2/c" in root
@@ -631,9 +631,9 @@ def test_requires() -> None:  # noqa: PLR0915
     assert len(root.aa.bb.metadata) == 1
     assert root.aa.bb.metadata.hello == "world"
     with pytest.raises(ValueError, match=r"read-only"):
-        bb.add_metadata(one=1)
+        _ = bb.add_metadata(one=1)
     bb.read_only = False
-    bb.add_metadata(one=1)
+    _ = bb.add_metadata(one=1)
     assert len(root.aa.bb.metadata) == 2
     assert root.aa.bb.metadata.hello == "world"
     assert root.aa.bb.metadata.one == 1
@@ -648,8 +648,8 @@ def test_requires() -> None:  # noqa: PLR0915
     assert bb2 is root.aa.bb
     assert bb2.read_only
     assert root.aa.bb.read_only
-    with pytest.raises(ValueError, match=r"read-only"):  # type: ignore[unreachable]
-        bb2.add_metadata(three=3)
+    with pytest.raises(ValueError, match=r"read-only"):
+        _ = bb2.add_metadata(three=3)
 
     #
     # Datasets
@@ -729,9 +729,9 @@ def test_requires() -> None:  # noqa: PLR0915
     assert len(root.xx.yy.metadata) == 1
     assert root.xx.yy.metadata.hello == "world"
     with pytest.raises(ValueError, match=r"read-only"):
-        yy.add_metadata(one=1)
+        _ = yy.add_metadata(one=1)
     yy.read_only = False
-    yy.add_metadata(one=1)
+    _ = yy.add_metadata(one=1)
     assert len(root.xx.yy.metadata) == 2
     assert root.xx.yy.metadata.hello == "world"
     assert root.xx.yy.metadata.one == 1
@@ -747,7 +747,7 @@ def test_requires() -> None:  # noqa: PLR0915
     assert yy2.read_only
     assert root.xx.yy.read_only
     with pytest.raises(ValueError, match=r"read-only"):
-        yy2.add_metadata(three=3)
+        _ = yy2.add_metadata(three=3)
 
     # make sure that calling require_dataset from a sub-Group works properly
     assert isinstance(root.a, Group)
@@ -758,10 +758,10 @@ def test_requires() -> None:  # noqa: PLR0915
     b = root["b"]
     assert b.require_dataset("x/y/z") is root.b.x.y.z
     x = root["b"]["x"]
-    assert x.require_dataset("/y/z") is root.b.x.y.z  # pyright: ignore[reportUnknownMemberType,reportAttributeAccessIssue]
+    assert x.require_dataset("/y/z") is root.b.x.y.z
     y = root["b"]["x"]["y"]
-    assert y.require_dataset("/z/") is root.b.x.y.z  # pyright: ignore[reportUnknownMemberType,reportAttributeAccessIssue]
-    assert root["b"]["x"]["y"].require_dataset("z") is root.b.x.y.z  # pyright: ignore[reportUnknownMemberType,reportAttributeAccessIssue]
+    assert y.require_dataset("/z/") is root.b.x.y.z  # pyrefly: ignore[missing-attribute]
+    assert root["b"]["x"]["y"].require_dataset("z") is root.b.x.y.z  # pyrefly: ignore[missing-attribute]
     xx = root.xx
     assert xx.require_dataset("yy") is root["xx"]["yy"]
     assert root.xx.require_dataset("yy/") is yy2
@@ -802,7 +802,7 @@ def test_tree() -> None:
     assert root.tree() == tree[1:]  # skip the first line
 
     # use del instead of Group.remove()
-    del root.a.b.c  # pyright: ignore[reportAttributeAccessIssue]
+    del root.a.b.c  # pyrefly: ignore[missing-attribute]
 
     tree = """
 <Root '' (5 groups, 5 datasets, 0 metadata)>
@@ -847,9 +847,9 @@ def test_tree() -> None:
 def test_add_group() -> None:  # noqa: PLR0915
     root = Root("some file")
 
-    for item in [{}, (), [], None, Dataset(name="dset", parent=None, read_only=False)]:  # type: ignore[var-annotated]  # pyright: ignore[reportUnknownVariableType]
+    for item in [{}, (), [], None, Dataset(name="dset", parent=None, read_only=False)]:  # pyrefly: ignore[implicit-any-empty-container]
         with pytest.raises(TypeError):
-            root.add_group("name", item)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+            root.add_group("name", item)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     root2 = Root("New")
     assert len(root2) == 0
@@ -899,7 +899,7 @@ def test_add_group() -> None:  # noqa: PLR0915
     assert len(root2.A.B.C.metadata) == 0
     assert len(root2.A.B.C.c.metadata) == 2
     assert root2.A.B.C.c.metadata.x == "x"
-    assert root2["A"]["B"].C["c"].metadata["y"] == "y"  # type: ignore[union-attr]  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
+    assert root2["A"]["B"].C["c"].metadata["y"] == "y"  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-union-attribute]
 
     # verify root's tree
     assert len(root) == 3
@@ -941,7 +941,7 @@ def test_add_group() -> None:  # noqa: PLR0915
     assert len(root2.A.B.C.metadata) == 0
     assert len(root2.A.B.C.c.metadata) == 2
     assert root2.A.B.C.c.metadata.x == "x"
-    assert root2["A"]["B"].C["c"].metadata["y"] == "y"  # type: ignore[union-attr]  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
+    assert root2["A"]["B"].C["c"].metadata["y"] == "y"  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-union-attribute]
     assert len(root2.old.a.metadata) == 2
     assert root2.old.a.metadata.one == 1
     assert root2.old.a.metadata.foo == "bar"
@@ -954,7 +954,7 @@ def test_add_group() -> None:  # noqa: PLR0915
     assert root2.old.b.metadata.two == 2
     assert len(root2.old.c.metadata) == 2
     assert root2.old.c.metadata.x == "x"
-    assert root2.old["c"].metadata["y"] == "y"  # type: ignore[union-attr]  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
+    assert root2.old["c"].metadata["y"] == "y"  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-union-attribute]
     assert len(root2.old.c.y.metadata) == 0
     assert len(root2.old.c.y.z.metadata) == 1
     assert root2.old.c.y.z.metadata.meta == "data"
@@ -979,9 +979,9 @@ def test_add_group() -> None:  # noqa: PLR0915
 
 def test_add_dataset() -> None:
     root = Root("some file")
-    for item in [{}, (), [], None, 1.0, Root("r"), Group(name="group", parent=None, read_only=True)]:  # type: ignore[var-annotated]  # pyright: ignore[reportUnknownVariableType]
+    for item in [{}, (), [], None, 1.0, Root("r"), Group(name="group", parent=None, read_only=True)]:  # pyrefly: ignore[implicit-any-empty-container]
         with pytest.raises(TypeError):
-            root.add_dataset("name", item)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+            root.add_dataset("name", item)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     assert len(root) == 0
 
@@ -995,9 +995,9 @@ def test_add_dataset() -> None:
     c = d.parent
     assert c is root.a.b.c
     assert c is not None
-    c.add_dataset("dset2_copy", dset2)
+    _ = c.add_dataset("dset2_copy", dset2)
 
-    c.add_dataset("/x/y/dset3_copy", dset3)
+    _ = c.add_dataset("/x/y/dset3_copy", dset3)
 
     assert len(list(root.datasets())) == 3
     assert len(list(root.a.datasets())) == 2
@@ -1022,7 +1022,7 @@ def test_add_dataset() -> None:
     assert len(c.x.y.dset3_copy.metadata) == 2
     assert c.x.y.dset3_copy.metadata["one"] == 1
     assert isinstance(c["x"]["y"]["dset3_copy"], Dataset)
-    assert c["x"]["y"]["dset3_copy"].metadata.two == 2  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
+    assert c["x"]["y"]["dset3_copy"].metadata.two == 2
 
 
 def test_add_dataset_logging() -> None:  # noqa: PLR0915
@@ -1031,10 +1031,10 @@ def test_add_dataset_logging() -> None:  # noqa: PLR0915
     logger = logging.getLogger("test_add_dataset_logging")
 
     root = Root("some file")
-    for item in [  # type: ignore[var-annotated]  # pyright: ignore[reportUnknownVariableType]
-        {},
+    for item in [
+        {},  # pyrefly: ignore[implicit-any-empty-container]
         (),
-        [],
+        [],  # pyrefly: ignore[implicit-any-empty-container]
         None,
         1.0,
         Root("r"),
@@ -1042,7 +1042,7 @@ def test_add_dataset_logging() -> None:  # noqa: PLR0915
         Dataset(name="d", parent=None, read_only=True),
     ]:
         with pytest.raises(TypeError):
-            root.add_dataset_logging("name", item)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+            root.add_dataset_logging("name", item)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     assert len(root) == 0
     assert len(logger.handlers) == 0

@@ -157,7 +157,7 @@ def test_requires_failures() -> None:
     _ = root.create_dataset("regular")
     _ = root.create_dataset_logging("logging")
 
-    assert np.array_equal(root.logging.dtype.names, ["asctime", "levelname", "name", "message"])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+    assert np.array_equal(root.logging.dtype.names, ["asctime", "levelname", "name", "message"])  # pyrefly: ignore[bad-argument-type]
     with pytest.raises(ValueError, match=r"does not equal \('lineno', 'filename'\)"):
         _ = root.require_dataset_logging("logging", attributes=["lineno", "filename"])
 
@@ -253,7 +253,7 @@ def test_save_then_read() -> None:  # noqa: C901, PLR0912, PLR0915
 
     assert np.array_equal(json_2.log["message"], ["hello world", "foo"])
     if h5_2 is not None:
-        assert np.array_equal(h5_2.a.b.c.d.e.log["message"], [b"hello world", b"foo"])  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        assert np.array_equal(h5_2.a.b.c.d.e.log["message"], [b"hello world", b"foo"])  # pyrefly: ignore[bad-argument-type]
 
     json.log.remove_handler()
 
@@ -262,7 +262,7 @@ def test_save_then_read() -> None:  # noqa: C901, PLR0912, PLR0915
     assert np.array_equal(h5.a.b.c.d.e.log["message"], ["hello world", "foo", "baz"])
     assert np.array_equal(json_2.log["message"], ["hello world", "foo", "baz"])
     if h5_2 is not None:
-        assert np.array_equal(h5_2.a.b.c.d.e.log["message"].tolist(), [b"hello world", b"foo", "baz"])  # type: ignore[arg-type, operator] # pyright: ignore[reportCallIssue, reportUnknownArgumentType]
+        assert np.array_equal(h5_2.a.b.c.d.e.log["message"].tolist(), [b"hello world", b"foo", "baz"])  # pyrefly: ignore[not-callable]
 
     h5.a.b.c.d.e.log.remove_handler()
 
@@ -274,8 +274,8 @@ def test_save_then_read() -> None:  # noqa: C901, PLR0912, PLR0915
     if h5_2 is not None:
         assert isinstance(h5_2.a.b.c.d.e.log["message"], np.ndarray)
         assert np.array_equal(
-            h5_2.a.b.c.d.e.log["message"].tolist(),  # pyright: ignore[reportCallIssue, reportUnknownArgumentType]
-            [b"hello world", b"foo", "baz", "ooops...", "YIKES!"],  # type: ignore[arg-type]
+            h5_2.a.b.c.d.e.log["message"].tolist(),
+            [b"hello world", b"foo", "baz", "ooops...", "YIKES!"],
         )
 
     json_2.log.remove_handler()
@@ -378,9 +378,9 @@ def test_invalid_attributes() -> None:
 
     # every element must be a string
     with pytest.raises(ValueError, match=r"as strings"):
-        _ = root.create_dataset_logging("log", attributes=[1, 2, 3])  # type: ignore[list-item]  # pyright: ignore[reportArgumentType]
+        _ = root.create_dataset_logging("log", attributes=[1, 2, 3])  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(ValueError, match=r"as strings"):
-        _ = root.create_dataset_logging("log", attributes=["1", "2", 3])  # type: ignore[list-item]  # pyright: ignore[reportArgumentType]
+        _ = root.create_dataset_logging("log", attributes=["1", "2", 3])  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     assert len(logging.getLogger().handlers) == num_initial_handlers
 
@@ -514,12 +514,12 @@ def test_initial_index_value() -> None:  # noqa: PLR0915
     messages3 = root3["log"]["message"]
     for i in range(3 * n):
         if i < n:
-            assert messages1[i] == f"message {i}"  # type: ignore[index]  # pyright: ignore[reportArgumentType]
+            assert messages1[i] == f"message {i}"  # pyrefly: ignore[bad-index]  # ty: ignore[invalid-argument-type]
         if i < 2 * n:
-            assert messages2[i] == f"message {i}"  # type: ignore[index]  # pyright: ignore[reportArgumentType]
-        assert messages3[i] == f"message {i}"  # type: ignore[index]  # pyright: ignore[reportArgumentType]
+            assert messages2[i] == f"message {i}"  # pyrefly: ignore[bad-index]  # ty: ignore[invalid-argument-type]
+        assert messages3[i] == f"message {i}"  # pyrefly: ignore[bad-index]  # ty: ignore[invalid-argument-type]
 
-    root3["log"].remove_handler()  # type: ignore[operator]  # pyright: ignore[reportCallIssue]
+    root3["log"].remove_handler()  # pyrefly: ignore[not-callable]  # ty: ignore[not-callable]
 
     assert len(logging.getLogger().handlers) == num_initial_handlers
 
@@ -555,7 +555,7 @@ def test_set_logger() -> None:
 
     for obj in [None, "no", JSONWriter, logging.INFO, logging.Formatter, logging.Handler]:
         with pytest.raises(AttributeError, match=r"no attribute 'level'"):
-            root.log.set_logger(obj)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+            root.log.set_logger(obj)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     root.log.set_logger(logger)
     root.log.remove_handler()

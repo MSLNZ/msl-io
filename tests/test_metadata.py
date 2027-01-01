@@ -22,7 +22,7 @@ def test_behaves_like_dict() -> None:  # noqa: PLR0915
     assert isinstance(cp, Metadata)
     assert id(cp) != id(meta)
     assert not cp.read_only
-    assert cp._node_name == meta._node_name  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    assert cp._node_name == meta._node_name  # pyrefly: ignore[protected-access]  # noqa: SLF001
     assert cp["x"] == 1
     cp["x"] = 2
     assert cp["x"] == 2
@@ -176,9 +176,9 @@ def test_nested_dict_as_value() -> None:
     assert np.array_equal(meta.nested["dict1"].dict2["dict3"], (1, 2, 3))
 
     with pytest.raises(AttributeError):
-        _ = meta.none.read_only  # type: ignore[attr-defined]  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType, reportUnknownVariableType]
+        _ = meta.none.read_only  # pyrefly: ignore[missing-attribute]
     with pytest.raises(AttributeError):
-        _ = meta["none"].read_only  # type: ignore[attr-defined]
+        _ = meta["none"].read_only  # pyrefly: ignore[missing-attribute]
 
     # test that all Metadata objects have the same read-only mode
     assert meta.read_only
@@ -369,7 +369,7 @@ def test_list_tuple_array_convert() -> None:
     meta.read_only = True
 
     assert not meta.a.flags.writeable
-    assert not meta.b.flags.writeable  # type: ignore[unreachable]
+    assert not meta.b.flags.writeable
     assert not meta.c.flags.writeable
     assert not meta.d.flags.writeable
     assert not meta.e.flags.writeable

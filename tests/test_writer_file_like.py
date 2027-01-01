@@ -45,7 +45,7 @@ def assert_root_data(root: Root) -> None:
     assert np.array_equal(points.min(axis=0), [-5.0, -8.0])
     assert np.array_equal(points.max(axis=1), [2.0, 4.0, 6.0, 7.0])
     assert np.array_equal(points, [[1.0, 2.0], [3.0, 4.0], [-5.0, 6.0], [7.0, -8.0]])
-    assert isinstance(points[0, 1], float)  # type: ignore[unreachable]
+    assert isinstance(points[0, 1], float)
 
 
 def test_string_io() -> None:

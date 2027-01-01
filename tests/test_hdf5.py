@@ -45,7 +45,7 @@ def test_read_write_convert() -> None:  # noqa: PLR0915
         assert isinstance(root, HDF5Reader)
 
         for key, value in root.items():
-            _, _ = str(key), str(value)
+            _, _ = str(key), str(value)  # pyrefly: ignore[unnecessary-type-conversion]
             _, _ = repr(key), repr(value)
 
         order = ["D0", "G0", "G1A", "D1", "G1B", "D2", "D3", "G2"]
@@ -137,9 +137,9 @@ def test_raises() -> None:
 
     # root must be a Group object
     with pytest.raises(TypeError, match=r"Group"):
-        writer.write(file="whatever", root=next(iter(root.datasets())))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        writer.write(file="whatever", root=next(iter(root.datasets())))  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(TypeError, match=r"Group"):
-        writer.write(file="whatever", root="Root")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        writer.write(file="whatever", root="Root")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     # cannot overwrite a file by default
     file = Path(tempfile.gettempdir()) / "msl-hdf5-writer-temp.h5"

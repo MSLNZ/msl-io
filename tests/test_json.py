@@ -37,7 +37,7 @@ def test_read_write_convert() -> None:  # noqa: PLR0915
     assert "null" not in temp.metadata
     array_mixed_null = temp.metadata.pop("array_mixed_null")
     assert isinstance(array_mixed_null, np.ndarray)
-    assert np.array_equal(array_mixed_null, ["a", False, 5, 72.3, "hey", None])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+    assert np.array_equal(array_mixed_null, ["a", False, 5, 72.3, "hey", None])  # pyrefly: ignore[bad-argument-type]
     assert "array_mixed_null" not in temp.metadata
     root3 = None
     if has_h5py:
@@ -153,7 +153,7 @@ def test_read_write_convert() -> None:  # noqa: PLR0915
         assert isinstance(root["my_data"].data, np.ndarray)
         assert root["my_data"].shape == (4, 5)
         assert root["my_data"].dtype.str == "<i4"
-        assert np.array_equal(root["my_data"], np.arange(20).reshape(4, 5))  # pyright: ignore[reportArgumentType]
+        assert np.array_equal(root["my_data"], np.arange(20).reshape(4, 5))
 
         assert len(root.a.metadata) == 0
 
@@ -219,9 +219,9 @@ def test_raises() -> None:
 
     # root must be a Group object
     with pytest.raises(TypeError, match=r"Group"):
-        writer.write(file="whatever", root=next(iter(root.datasets())))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        writer.write(file="whatever", root=next(iter(root.datasets())))  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(TypeError, match=r"Group"):
-        writer.write(file="whatever", root="Root")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        writer.write(file="whatever", root="Root")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     # cannot overwrite a file by default
     file = Path(tempfile.gettempdir()) / "msl-json-writer-temp.json"

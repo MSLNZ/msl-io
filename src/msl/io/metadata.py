@@ -22,7 +22,7 @@ def _value(value: Any, *, name: str, read_only: bool = False) -> Any:
         #   >>> np.asarray([True, -5, 0.002345, 'something', 49.1871524])
         #   array(['True', '-5', '0.002345', 'something', '49.1871524'], dtype='<U32')  # noqa: ERA001
         # casts every element to a string. Also, a regular Python list stores items as objects.
-        a = np.asarray(value, dtype=object)  # pyright: ignore[reportUnknownArgumentType]
+        a = np.asarray(value, dtype=object)
         a.setflags(write=not read_only)
         return a
     if isinstance(value, array):
@@ -55,7 +55,7 @@ class Metadata(FreezableMap[Any]):  # noqa: PLW1641
         super().__init__(read_only=read_only, **meta)
         self._node_name: str = node_name
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         r: list[str] = []
         for k, v in self._mapping.items():
@@ -68,7 +68,7 @@ class Metadata(FreezableMap[Any]):  # noqa: PLW1641
                 r.append(f"{k!r}: {v}")
         return f"<Metadata {self._node_name!r} {{{', '.join(r)}}}>"
 
-    def __getitem__(self, key: str) -> Any:
+    def __getitem__(self, key: str) -> Any:  # ty: ignore[missing-override-decorator]
         """Returns the value for the specified key."""
         try:
             return self._mapping[key]
@@ -76,11 +76,11 @@ class Metadata(FreezableMap[Any]):  # noqa: PLW1641
             msg = f"{key!r} is not in {self!r}"
             raise KeyError(msg) from None
 
-    def __setitem__(self, key: str, value: Any) -> None:
+    def __setitem__(self, key: str, value: Any) -> None:  # ty: ignore[missing-override-decorator]
         """Maybe add a key-value pair to the map, only if the map is not in read-only mode."""
         super().__setitem__(key, _value(value=value, name=self._node_name))
 
-    def __delattr__(self, key: str) -> None:
+    def __delattr__(self, key: str) -> None:  # ty: ignore[missing-override-decorator]
         """Maybe delete a key-value pair, only if the mapping is not in read-only mode."""
         self._raise_if_read_only()
         try:
@@ -95,7 +95,7 @@ class Metadata(FreezableMap[Any]):  # noqa: PLW1641
         except KeyError as e:
             raise AttributeError(str(e)) from None
 
-    def __setattr__(self, item: str, value: Any) -> None:
+    def __setattr__(self, item: str, value: Any) -> None:  # ty: ignore[missing-override-decorator]
         """Maybe set a key-value pair, only if the map is not in read-only mode."""
         if item.endswith("read_only"):
             val = bool(value)
@@ -114,7 +114,7 @@ class Metadata(FreezableMap[Any]):  # noqa: PLW1641
             self._raise_if_read_only()
             self._mapping[item] = _value(value=value, name=self._node_name)
 
-    def __eq__(self, other: object, /) -> bool:  # noqa: PLR0911
+    def __eq__(self, other: object, /) -> bool:  # ty: ignore[missing-override-decorator]  # noqa: PLR0911
         """Comparison with another Metadata instance."""
         # Do not implement __hash__ (see https://docs.python.org/3/reference/datamodel.html#object.__hash__)
         #

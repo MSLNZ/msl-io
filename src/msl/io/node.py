@@ -84,7 +84,7 @@ class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1
         self.read_only = read_only
         _notify_created(self, parent)
 
-    def __array_ufunc__(
+    def __array_ufunc__(  # ty: ignore[missing-override-decorator]
         self, ufunc: np.ufunc, method: str, *inputs: Any, **kwargs: Any
     ) -> Dataset | tuple[Dataset, ...] | None:
         """Handles numpy functions and Python operators."""
@@ -116,7 +116,7 @@ class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1
     def __getattr__(self, item: str | ToIndices) -> Any:
         """Get an attribute of the numpy array."""
         try:
-            return getattr(self._data, item)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+            return getattr(self._data, item)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
         except AttributeError:
             try:
                 return self._data[item]
@@ -124,22 +124,22 @@ class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1
                 pass
             raise
 
-    def __getitem__(self, key: str | ToIndices | NDArray[Any]) -> NDArray[Any]:  # type: ignore[override] # pyright: ignore[reportIncompatibleMethodOverride]
+    def __getitem__(self, key: str | ToIndices | NDArray[Any]) -> NDArray[Any]:  # pyrefly: ignore[bad-override]  # ty: ignore[missing-override-decorator, incompatible-method-override]
         """Get a value from the numpy array."""
         return self._data[key]
 
-    def __iter__(self) -> Iterator[Any]:
+    def __iter__(self) -> Iterator[Any]:  # ty: ignore[missing-override-decorator]
         """Returns an iterator over the items in the numpy array."""
         return iter(self._data)
 
-    def __len__(self) -> int:
+    def __len__(self) -> int:  # ty: ignore[missing-override-decorator]
         """Return the length of the numpy array."""
         try:
             return len(self._data)
         except TypeError:  # the ndarray is a scalar
             return self._data.size
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation of the Dataset instance."""
         return (
             f"<{self.__class__.__name__} "
@@ -153,11 +153,11 @@ class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1
         """Set a value for the numpy array."""
         self._data[key] = value
 
-    def __str__(self) -> str:
+    def __str__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation of the numpy array."""
         return repr(self._data)
 
-    def __eq__(self, other: object) -> bool:
+    def __eq__(self, other: object) -> bool:  # ty: ignore[missing-override-decorator]
         """Comparison with another Dataset instance."""
         # Do not implement __hash__ (see https://docs.python.org/3/reference/datamodel.html#object.__hash__)
         #
@@ -173,7 +173,7 @@ class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1
         # self.name derives from self.parent so we don't need to check equality of self.parent.name
         return np.array_equal(self._data, other._data)
 
-    def __ne__(self, other: object) -> bool:
+    def __ne__(self, other: object) -> bool:  # ty: ignore[missing-override-decorator]
         """Comparison with another Dataset instance."""
         # Must implement __ne__ to override NDArrayOperatorsMixin.__ne__ since the default behaviour
         # of delegating to __eq__ and inverting the result does not happen without overriding __ne__
@@ -271,9 +271,8 @@ class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1
 
     @read_only.setter
     def read_only(self, value: bool) -> None:
-        val = bool(value)
-        self._metadata.read_only = val
-        self._data.setflags(write=not val)
+        self._metadata.read_only = value
+        self._data.setflags(write=not value)
 
 
 class DatasetLogging(Dataset):
@@ -327,7 +326,7 @@ class DatasetLogging(Dataset):
             msg = "Must specify logging attributes"
             raise ValueError(msg)
 
-        if not all(isinstance(a, str) for a in attributes):  # pyright: ignore[reportUnnecessaryIsInstance]
+        if not all(isinstance(a, str) for a in attributes):
             msg = f"Must specify attribute names as strings, got: {attributes}"
             raise ValueError(msg)
 
@@ -336,7 +335,7 @@ class DatasetLogging(Dataset):
         self._uses_asctime: bool = "asctime" in attributes
         self._date_fmt: str = date_fmt or "%Y-%m-%dT%H:%M:%S.%f"
 
-        _level: int = getattr(logging, level) if isinstance(level, str) else int(level)
+        _level: int = int(getattr(logging, level)) if isinstance(level, str) else level
 
         # these 3 keys in the metadata are used to distinguish a DatasetLogging
         # object from a regular Dataset object
@@ -362,13 +361,13 @@ class DatasetLogging(Dataset):
         self._dtype: np.dtype[np.object_ | np.void] = np.dtype([(a, object) for a in attributes])
         super().__init__(name=name, parent=parent, read_only=False, dtype=self._dtype, **kwargs)
 
-        self._index: int | np.intp = np.count_nonzero(self._data)
+        self._index: int = int(np.count_nonzero(self._data))
         if self._auto_resize and self._data.shape < kwargs["shape"]:
             self._resize(new_allocated=kwargs["shape"][0])
 
         self._handler: logging.Handler = logging.Handler(level=_level)
         self._handler.set_name(self.name)
-        self._handler.emit = self._emit  # type: ignore[method-assign]
+        self._handler.emit = self._emit  # pyrefly: ignore[method-assign]
         self.set_logger(logger or logging.getLogger())
 
     def _emit(self, record: logging.LogRecord) -> None:
@@ -506,7 +505,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         _notify_created(self, parent)
         super().__init__(read_only=read_only)
 
-    def __delitem__(self, key: str) -> None:  # noqa: C901
+    def __delitem__(self, key: str) -> None:  # ty: ignore[missing-override-decorator]  # noqa: C901
         """Maybe delete a Group, if the Group is not in read-only mode."""
         self._raise_if_read_only()
         if key and key[0] != "/":
@@ -541,7 +540,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
                     node = self._mapping.pop(name)  # noqa: PLW2901
                     notify_ancestors(node)
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation of the `Group`."""
         g = len(list(self.groups()))
         d = len(list(self.datasets()))
@@ -550,7 +549,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         datasets = "dataset" if d == 1 else "datasets"
         return f"<Group {self._name!r} ({g} {groups}, {d} {datasets}, {m} metadata)>"
 
-    def __getitem__(self, key: str) -> Dataset | Group:
+    def __getitem__(self, key: str) -> Dataset | Group:  # ty: ignore[missing-override-decorator]
         """Get an item from the `Group`."""
         if key and key[0] != "/":
             key = f"/{key}"
@@ -568,14 +567,14 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         except KeyError as e:
             raise AttributeError(str(e)) from None
 
-    def __delattr__(self, item: str) -> None:
+    def __delattr__(self, item: str) -> None:  # ty: ignore[missing-override-decorator]
         """Delete and item from the `Group`."""
         try:
             return self.__delitem__(f"/{item}")
         except KeyError as e:
             raise AttributeError(str(e)) from None
 
-    def __eq__(self, other: object) -> bool:  # noqa: PLR0911
+    def __eq__(self, other: object) -> bool:  # ty: ignore[missing-override-decorator]  # noqa: PLR0911
         """Comparison with another Group instance."""
         # Do not implement __hash__ (see https://docs.python.org/3/reference/datamodel.html#object.__hash__)
         #
@@ -623,7 +622,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         self._metadata.update(**metadata)
 
     @property
-    def read_only(self) -> bool:
+    def read_only(self) -> bool:  # ty: ignore[missing-override-decorator]
         """[bool][] &mdash; Whether this [Group][msl.io.node.Group] is in read-only mode.
 
         Setting this value will also update all sub-[Group][msl.io.node.Group]s
@@ -632,14 +631,13 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         return self._read_only
 
     @read_only.setter
-    def read_only(self, value: bool) -> None:
-        val = bool(value)
-        self._read_only = val
-        self._metadata.read_only = val
+    def read_only(self, value: bool) -> None:  # ty: ignore[missing-override-decorator]
+        self._read_only = value
+        self._metadata.read_only = value
 
         # update all descendants of this Group
         for obj in self._mapping.values():
-            obj.read_only = val
+            obj.read_only = value
 
     @staticmethod
     def is_dataset(obj: object) -> bool:
@@ -764,8 +762,8 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
                 [Metadata][msl.io.metadata.Metadata] that are contained within the
                 `group` will be copied.
         """
-        if not isinstance(group, Group):  # pyright: ignore[reportUnnecessaryIsInstance]
-            msg = f"Must pass in a Group object, got {group!r}"  # type: ignore[unreachable] # pyright: ignore[reportUnreachable]
+        if not isinstance(group, Group):
+            msg = f"Must pass in a Group object, got {group!r}"
             raise TypeError(msg)
 
         name = "/" + name.strip("/")
@@ -834,8 +832,8 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
             dataset: The [Dataset][msl.io.node.Dataset] to add. The data and the
                 [Metadata][msl.io.metadata.Metadata] in the [Dataset][msl.io.node.Dataset] are copied.
         """
-        if not isinstance(dataset, Dataset):  # pyright: ignore[reportUnnecessaryIsInstance]
-            msg = f"Must pass in a Dataset object, got {dataset!r}"  # type: ignore[unreachable] # pyright: ignore[reportUnreachable]
+        if not isinstance(dataset, Dataset):
+            msg = f"Must pass in a Dataset object, got {dataset!r}"
             raise TypeError(msg)
 
         name = "/" + name.strip("/")
@@ -896,8 +894,8 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
             dataset_logging: The [DatasetLogging][msl.io.node.DatasetLogging] to add. The
                 data and [Metadata][msl.io.metadata.Metadata] are copied.
         """
-        if not isinstance(dataset_logging, DatasetLogging):  # pyright: ignore[reportUnnecessaryIsInstance]
-            msg = f"Must pass in a DatasetLogging object, got {dataset_logging!r}"  # type: ignore[unreachable] # pyright: ignore[reportUnreachable]
+        if not isinstance(dataset_logging, DatasetLogging):
+            msg = f"Must pass in a DatasetLogging object, got {dataset_logging!r}"
             raise TypeError(msg)
 
         name = "/" + name.strip("/")
@@ -1032,7 +1030,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
                     msg = "The required Dataset was found but it is not used for logging"
                     raise ValueError(msg)
 
-                if attributes and (dataset.dtype.names != tuple(attributes)):
+                if attributes is not None and (dataset.dtype.names != tuple(attributes)):
                     msg = (
                         f"The attribute names of the existing logging Dataset are "
                         f"{dataset.dtype.names} which does not equal {tuple(attributes)}"
@@ -1056,7 +1054,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
                             break
 
                 # temporarily make this Group not in read-only mode
-                original_read_only_mode = bool(self._read_only)
+                original_read_only_mode = self._read_only
                 self._read_only: bool = False
                 kwargs.update(meta)
                 dset = self.create_dataset_logging(
@@ -1101,7 +1099,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         group: Group = self
         for n in names[:-1]:
             try:
-                group = group[n]  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
+                group = group[n]  # pyrefly: ignore[bad-assignment]  # ty: ignore[invalid-assignment]
                 assert isinstance(group, Group)  # noqa: S101
             except KeyError:  # noqa: PERF203
                 group = Group(name=n, parent=group, read_only=read_only)
@@ -1138,5 +1136,5 @@ def _notify_created(node: Dataset | Group, parent: Group | None) -> None:
         # A node may be set to read_only=False, but its ancestor may be read_only=True.
         # Therefore _mapping must be accessed directly (instead of parent[key]) to notify
         # the ancestor that this node now exists
-        parent._mapping[key] = node  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+        parent._mapping[key] = node  # pyrefly: ignore[protected-access]  # noqa: SLF001
         parent = parent.parent

@@ -37,7 +37,7 @@ if TYPE_CHECKING:
     else:
         from typing import TypeVar
 
-        Self = TypeVar("Self", bound="ExcelReader")  # pyright: ignore[reportUnreachable]
+        Self = TypeVar("Self", bound="ExcelReader")
 
 
 class ExcelReader(Spreadsheet):
@@ -90,7 +90,7 @@ class ExcelReader(Spreadsheet):
         """Close the workbook."""
         self._workbook.release_resources()
 
-    def read(  # noqa: PLR0913
+    def read(  # ty: ignore[missing-override-decorator]  # noqa: PLR0913
         self,
         cells: str | None = None,
         sheet: str | None = None,
@@ -162,7 +162,7 @@ class ExcelReader(Spreadsheet):
             msg = "The `merged` argument must be False to read an Excel spreadsheet"
             raise ValueError(msg)
 
-        if not sheet:
+        if sheet is None:
             names = self.sheet_names()
             if len(names) == 1:
                 sheet_name = names[0]
@@ -230,7 +230,7 @@ class ExcelReader(Spreadsheet):
         else:
             return (s.nrows, s.ncols)
 
-    def sheet_names(self) -> tuple[str, ...]:
+    def sheet_names(self) -> tuple[str, ...]:  # ty: ignore[missing-override-decorator]
         """Get the names of all sheets in the Excel spreadsheet.
 
         Returns:

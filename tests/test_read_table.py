@@ -11,8 +11,8 @@ import pytest
 
 from msl.io import read_table
 from msl.io.tables import (
-    _header_dtype,  # pyright: ignore[reportPrivateUsage]
-    _header_dtype_regex,  # pyright: ignore[reportPrivateUsage]
+    _header_dtype,
+    _header_dtype_regex,
     read_table_excel,
     read_table_gsheets,
     read_table_ods,
@@ -190,7 +190,7 @@ def test_only_columns_specified(extension: str) -> None:
         (".ods", {"dtype": data.dtype, "sheet": "AEX154041", "as_datetime": False, "cells": "AEX154041:AFB154051"}),
     ],
 )
-def test_fetch_all_data(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_fetch_all_data(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, header)
     expect = ods_data if ext == ".ods" else data
@@ -213,7 +213,7 @@ def test_fetch_all_data(ext: str, kwargs: dict[str, Any]) -> None:  # type: igno
         (".ods", {"sheet": "AEX154041", "cells": "AEY154041:AFB154051"}),
     ],
 )
-def test_ignore_timestamp_column(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_ignore_timestamp_column(ext: str, kwargs: dict[str, Any]) -> None:
     floats = np.asarray([[e["f1"], e["f2"], e["f3"], e["f4"]] for e in data])
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, header[1:])
@@ -236,7 +236,7 @@ def test_ignore_timestamp_column(ext: str, kwargs: dict[str, Any]) -> None:  # t
         (".ods", {"sheet": "AEX154041", "cells": "AEY154041:AEY154051"}),
     ],
 )
-def test_single_column(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_single_column(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, [header[1]])
     assert np.array_equal(dset.data, [[v] for v in data["f1"]])
@@ -260,7 +260,7 @@ def test_single_column(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignor
         (".ods", {"sheet": "AEX154041", "cells": "AEY154041:AEY154051"}),
     ],
 )
-def test_single_column_dtype_header(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_single_column_dtype_header(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), dtype="header", **kwargs)
     assert np.array_equal(dset.metadata.header, [header[1]])
     assert np.array_equal(dset.data, np.array([(v,) for v in data["f1"]], dtype=[("val1", "<f8")]))
@@ -283,7 +283,7 @@ def test_single_column_dtype_header(ext: str, kwargs: dict[str, Any]) -> None:  
         (".ods", {"dtype": data.dtype, "sheet": "AEX154041", "as_datetime": False, "cells": "AEX154041:AFB154042"}),
     ],
 )
-def test_single_row(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_single_row(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, header)
     expect = ods_data if ext == ".ods" else data
@@ -304,7 +304,7 @@ def test_single_row(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[m
         (".ods", {"sheet": "AEX154041", "cells": "AEX154041:AFB154041"}),
     ],
 )
-def test_header_only(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_header_only(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, header)
     assert dset.data.size == 0
@@ -319,7 +319,7 @@ def test_header_only(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[
         (".ods", {"sheet": "A1", "cells": "A1:A2"}),
     ],
 )
-def test_single_spreadsheet_value(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_single_spreadsheet_value(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, ["timestamp"])
     assert dset.data.size == 1
@@ -349,17 +349,17 @@ dt = {"names": header, "formats": [object, float, float, float, float]}
         (".ods", {"dtype": dt, "sheet": "AEX154041", "cells": "AEX154041:AFB154051"}),
     ],
 )
-def test_datetime_objects(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_datetime_objects(ext: str, kwargs: dict[str, Any]) -> None:
     datetimes = np.asarray([to_datetime(item.encode()) for item in data["f0"]], dtype=object)
-    data_datetimes = np.asarray(  # pyright: ignore[reportUnknownVariableType, reportCallIssue]
+    data_datetimes = np.asarray(  # pyrefly: ignore[no-matching-overload]
         [(a, b, c, d, e) for a, b, c, d, e in zip(datetimes, data["f1"], data["f2"], data["f3"], data["f4"])],
-        dtype=dt,  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]
-    )
+        dtype=dt,
+    )  # ty: ignore[no-matching-overload]
 
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, header)
     for h in header:
-        assert np.array_equal(dset[h], data_datetimes[h])  # pyright: ignore[reportUnknownArgumentType]
+        assert np.array_equal(dset[h], data_datetimes[h])  # pyrefly: ignore[unknown-from-error]
     assert dset.shape == (10,)
 
 
@@ -367,7 +367,7 @@ def test_datetime_objects(ext: str, kwargs: dict[str, Any]) -> None:  # type: ig
     ("ext", "kwargs"),
     [(".csv", {"dtype": data.dtype, "skiprows": 5}), (".txt", {"dtype": data.dtype, "delimiter": "\t", "skiprows": 5})],
 )
-def test_skip_rows_5(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_skip_rows_5(ext: str, kwargs: dict[str, Any]) -> None:
     new_header = ["2019-09-11 14:07:11", "-0.505275", "0.000070", "0.500965", "0.000088"]
     dset = read_table(get_url(ext), **kwargs)
     assert np.array_equal(dset.metadata.header, new_header)
@@ -379,7 +379,7 @@ def test_skip_rows_5(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[
     ("ext", "kwargs"),
     [(".csv", {"skiprows": 3, "usecols": (1, 4)}), (".txt", {"skiprows": 3, "usecols": (1, 4), "delimiter": "\t"})],
 )
-def test_skip_rows_use_cols(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_skip_rows_use_cols(ext: str, kwargs: dict[str, Any]) -> None:
     h = ["-0.505308", "0.000087"]
     d = [
         [-0.505250, 0.000120],
@@ -397,7 +397,7 @@ def test_skip_rows_use_cols(ext: str, kwargs: dict[str, Any]) -> None:  # type: 
 
 
 @pytest.mark.parametrize(("ext", "kwargs"), [(".csv", {"skiprows": 100}), (".txt", {"skiprows": 100})])
-def test_skip_rows_100(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_skip_rows_100(ext: str, kwargs: dict[str, Any]) -> None:
     dset = read_table(get_url(ext), **kwargs)
     assert dset.metadata.header.size == 0
     assert dset.size == 0
@@ -407,7 +407,7 @@ def test_skip_rows_100(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignor
     ("ext", "kwargs"),
     [(".csv", {"dtype": data.dtype, "delimiter": ","}), (".txt", {"dtype": data.dtype, "delimiter": "\t"})],
 )
-def test_text_file_like(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_text_file_like(ext: str, kwargs: dict[str, Any]) -> None:
     def assert_dataset(dataset: Dataset) -> None:
         assert np.array_equal(dataset.metadata.header, header)
         assert np.array_equal(dataset.data, data)
@@ -456,7 +456,7 @@ def test_text_file_like(ext: str, kwargs: dict[str, Any]) -> None:  # type: igno
         (".xlsx", {"dtype": data.dtype, "sheet": "A1", "as_datetime": False}),
     ],
 )
-def test_excel_file_pointer(ext: str, kwargs: dict[str, Any]) -> None:  # type: ignore[misc]
+def test_excel_file_pointer(ext: str, kwargs: dict[str, Any]) -> None:
     with get_url(ext).open(mode="rt") as ft:
         dataset = read_table(ft, **kwargs)
         assert np.array_equal(dataset.metadata.header, header)
@@ -739,11 +739,11 @@ def test_gsheets_all_data() -> None:
     assert dset.metadata.header.size == 11
     assert dset.shape == (31, 11)
     for i in range(20):
-        assert np.array_equal(dset[i], [None] * 11)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
-    assert np.array_equal(dset[20][:7], [None] * 7)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        assert np.array_equal(dset[i], [None] * 11)  # pyrefly: ignore[bad-argument-type]
+    assert np.array_equal(dset[20][:7], [None] * 7)  # pyrefly: ignore[bad-argument-type]
     assert np.array_equal(dset[20][7:], gsheet_header)
     for i, row in enumerate(gsheet_data, start=21):
-        assert np.array_equal(dset[i][:7], [None] * 7)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+        assert np.array_equal(dset[i][:7], [None] * 7)  # pyrefly: ignore[bad-argument-type]
         assert np.array_equal(dset[i][7:], row)
 
     dset = read_table(table_id + ".gsheet", account="testing", sheet="StartH22", cells="H22")
@@ -923,7 +923,7 @@ def test_header_dtype_multiple_asterisk() -> None:
 )
 def test_header_dtype_asterisk(value: str, output: list[tuple[str, str]]) -> None:
     header = list("abcdefghijklmnopqrstuvwxyz")[: len(output)]
-    assert np.dtype(output) == _header_dtype(f"header: {value}", header)
+    assert np.dtype(output) == _header_dtype(f"header: {value}", header)  # pyrefly: ignore[bad-argument-type]
 
 
 @pytest.mark.parametrize("header", ["header", "Header", "HEADER"])
@@ -977,7 +977,7 @@ def test_excel_spreadsheet_cells_with_commas(ext: str) -> None:
     table = read_table(get_url(ext), sheet="A1", cells="A:C,E")
     assert table.shape == (10, 4)
     assert np.array_equal(table.metadata.header, ("timestamp", "val1", "uncert1", "uncert2"))
-    assert np.array_equal(table[:, 0], [datetime.strptime(d, "%Y-%m-%d %H:%M:%S") for d in data["f0"]])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]  # noqa: DTZ007
+    assert np.array_equal(table[:, 0], [datetime.strptime(d, "%Y-%m-%d %H:%M:%S") for d in data["f0"]])  # pyrefly: ignore[bad-argument-type]  # noqa: DTZ007
     assert np.array_equal(table[:, 1], data["f1"])
     assert np.array_equal(table[:, 2], data["f2"])
     assert np.array_equal(table[:, 3], data["f4"])
@@ -993,7 +993,7 @@ def test_ods_spreadsheet_cells_with_commas() -> None:
     table = read_table(get_url(".ods"), sheet="A1", cells="A:C,E")
     assert table.shape == (10, 4)
     assert np.array_equal(table.metadata.header, ("timestamp", "val1", "uncert1", "uncert2"))
-    assert np.array_equal(table[:, 0], [datetime.strptime(d, "%Y-%m-%d %H:%M:%S") for d in data["f0"]])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]  # noqa: DTZ007
+    assert np.array_equal(table[:, 0], [datetime.strptime(d, "%Y-%m-%d %H:%M:%S") for d in data["f0"]])  # pyrefly: ignore[bad-argument-type]  # noqa: DTZ007
     assert np.array_equal(table[:, 1], data["f1"])
     assert np.array_equal(table[:, 2], data["f2"])
     assert np.array_equal(table[:, 3], data["f4"])
