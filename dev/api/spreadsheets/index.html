@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,8 @@
         <link rel="canonical" href="https://github.com/MSLNZ/msl-io/dev/api/spreadsheets/">
       
       
+      
+      
         <link rel="prev" href="../node/">
       
       
@@ -23,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -31,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -48,14 +58,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -76,14 +84,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#spreadsheets" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -103,12 +108,13 @@
     <a href="../.." title="MSL-IO" class="md-header__button md-logo" aria-label="MSL-IO" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -172,57 +178,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/MSLNZ/msl-io/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
     
@@ -237,13 +215,25 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
-  
-    
   
   Overview
 
@@ -259,13 +249,23 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../items/datasets/" class="md-tabs__link">
           
-  
-  
-    
   
   Node Items
 
@@ -281,13 +281,21 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../readers/" class="md-tabs__link">
           
-  
-  
-    
   
   Readers
 
@@ -303,13 +311,21 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../writers/" class="md-tabs__link">
           
-  
-  
-    
   
   Writers
 
@@ -327,13 +343,39 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
-  
-  
-    
   
   API
 
@@ -374,7 +416,7 @@
     <a href="../.." title="MSL-IO" class="md-nav__button md-logo" aria-label="MSL-IO" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     MSL-IO
@@ -384,7 +426,7 @@
       <a href="https://github.com/MSLNZ/msl-io/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -435,8 +477,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -452,21 +493,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Overview
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Overview
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -479,8 +520,7 @@
   <span class="md-ellipsis">
     
   
-    Install
-  
+  Install
 
     
   </span>
@@ -491,10 +531,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -507,8 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Release Notes
-  
+  Release Notes
 
     
   </span>
@@ -519,10 +558,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -535,8 +574,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -547,10 +585,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -594,8 +633,7 @@
   <span class="md-ellipsis">
     
   
-    Node Items
-  
+  Node Items
 
     
   </span>
@@ -605,19 +643,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Node Items
-  
+  Node Items
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -630,8 +668,7 @@
   <span class="md-ellipsis">
     
   
-    Datasets
-  
+  Datasets
 
     
   </span>
@@ -642,10 +679,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -658,8 +695,7 @@
   <span class="md-ellipsis">
     
   
-    Groups
-  
+  Groups
 
     
   </span>
@@ -670,10 +706,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -686,8 +722,7 @@
   <span class="md-ellipsis">
     
   
-    Metadata
-  
+  Metadata
 
     
   </span>
@@ -698,10 +733,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -714,8 +749,7 @@
   <span class="md-ellipsis">
     
   
-    Accessing Keys as Class Attributes
-  
+  Accessing Keys as Class Attributes
 
     
   </span>
@@ -726,10 +760,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -772,8 +807,7 @@
   <span class="md-ellipsis">
     
   
-    Readers
-  
+  Readers
 
     
   </span>
@@ -789,21 +823,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Readers
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Readers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -816,8 +850,7 @@
   <span class="md-ellipsis">
     
   
-    Create a New Reader
-  
+  Create a New Reader
 
     
   </span>
@@ -828,10 +861,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -874,8 +908,7 @@
   <span class="md-ellipsis">
     
   
-    Writers
-  
+  Writers
 
     
   </span>
@@ -891,21 +924,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Writers
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Writers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -918,8 +951,7 @@
   <span class="md-ellipsis">
     
   
-    Create a New Writer
-  
+  Create a New Writer
 
     
   </span>
@@ -930,10 +962,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -999,8 +1032,7 @@
   <span class="md-ellipsis">
     
   
-    API
-  
+  API
 
     
   </span>
@@ -1016,21 +1048,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    API
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1043,8 +1075,7 @@
   <span class="md-ellipsis">
     
   
-    base
-  
+  base
 
     
   </span>
@@ -1055,10 +1086,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1071,8 +1102,7 @@
   <span class="md-ellipsis">
     
   
-    constants
-  
+  constants
 
     
   </span>
@@ -1083,10 +1113,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1099,8 +1129,7 @@
   <span class="md-ellipsis">
     
   
-    freezable
-  
+  freezable
 
     
   </span>
@@ -1111,10 +1140,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1127,8 +1156,7 @@
   <span class="md-ellipsis">
     
   
-    google_api
-  
+  google_api
 
     
   </span>
@@ -1139,10 +1167,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1155,8 +1183,7 @@
   <span class="md-ellipsis">
     
   
-    metadata
-  
+  metadata
 
     
   </span>
@@ -1167,10 +1194,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1183,8 +1210,7 @@
   <span class="md-ellipsis">
     
   
-    node
-  
+  node
 
     
   </span>
@@ -1195,10 +1221,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1207,7 +1233,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1220,8 +1246,7 @@
   <span class="md-ellipsis">
     
   
-    spreadsheets
-  
+  spreadsheets
 
     
   </span>
@@ -1231,15 +1256,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    spreadsheets
-  
+  spreadsheets
 
     
   </span>
@@ -1250,7 +1274,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1259,28 +1284,28 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Spreadsheet
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Spreadsheet">
+    <nav class="md-nav" aria-label="Spreadsheet">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.file" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;file
-      
+      </span>
     </span>
   </a>
   
@@ -1289,9 +1314,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1300,9 +1325,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1311,9 +1336,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.to_indices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_indices
-      
+      </span>
     </span>
   </a>
   
@@ -1322,9 +1347,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.to_letters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_letters
-      
+      </span>
     </span>
   </a>
   
@@ -1338,9 +1363,9 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.to_ranges" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;to_ranges
-      
+      </span>
     </span>
   </a>
   
@@ -1349,21 +1374,21 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ExcelReader
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ExcelReader">
+    <nav class="md-nav" aria-label="ExcelReader">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1372,9 +1397,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.dimensions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;dimensions
-      
+      </span>
     </span>
   </a>
   
@@ -1383,9 +1408,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1394,9 +1419,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1410,21 +1435,21 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;GSheetsReader
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" GSheetsReader">
+    <nav class="md-nav" aria-label="GSheetsReader">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1433,9 +1458,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1444,9 +1469,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1460,21 +1485,21 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ODSReader
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ODSReader">
+    <nav class="md-nav" aria-label="ODSReader">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1483,9 +1508,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.dimensions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;dimensions
-      
+      </span>
     </span>
   </a>
   
@@ -1494,9 +1519,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1505,9 +1530,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1525,10 +1550,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1541,8 +1566,7 @@
   <span class="md-ellipsis">
     
   
-    tables
-  
+  tables
 
     
   </span>
@@ -1553,10 +1577,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1569,8 +1593,7 @@
   <span class="md-ellipsis">
     
   
-    typing
-  
+  typing
 
     
   </span>
@@ -1581,10 +1604,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1597,8 +1620,7 @@
   <span class="md-ellipsis">
     
   
-    utils
-  
+  utils
 
     
   </span>
@@ -1609,10 +1631,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1628,10 +1651,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1640,28 +1677,28 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Spreadsheet
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Spreadsheet">
+    <nav class="md-nav" aria-label="Spreadsheet">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.file" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;file
-      
+      </span>
     </span>
   </a>
   
@@ -1670,9 +1707,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1681,9 +1718,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1692,9 +1729,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.to_indices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_indices
-      
+      </span>
     </span>
   </a>
   
@@ -1703,9 +1740,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.Spreadsheet.to_letters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_letters
-      
+      </span>
     </span>
   </a>
   
@@ -1719,9 +1756,9 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.spreadsheet.to_ranges" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;to_ranges
-      
+      </span>
     </span>
   </a>
   
@@ -1730,21 +1767,21 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ExcelReader
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ExcelReader">
+    <nav class="md-nav" aria-label="ExcelReader">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1753,9 +1790,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.dimensions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;dimensions
-      
+      </span>
     </span>
   </a>
   
@@ -1764,9 +1801,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1775,9 +1812,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.excel.ExcelReader.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1791,21 +1828,21 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;GSheetsReader
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" GSheetsReader">
+    <nav class="md-nav" aria-label="GSheetsReader">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1814,9 +1851,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1825,9 +1862,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.gsheets.GSheetsReader.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1841,21 +1878,21 @@
         <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ODSReader
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ODSReader">
+    <nav class="md-nav" aria-label="ODSReader">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1864,9 +1901,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.dimensions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;dimensions
-      
+      </span>
     </span>
   </a>
   
@@ -1875,9 +1912,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -1886,9 +1923,9 @@
           <li class="md-nav__item">
   <a href="#msl.io.readers.ods.ODSReader.sheet_names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;sheet_names
-      
+      </span>
     </span>
   </a>
   
@@ -1911,9 +1948,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -2589,7 +2626,7 @@ then the row index is <code>None</code>. The row and column index are zero based
     <span class="n">letters</span><span class="p">,</span> <span class="n">numbers</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
     <span class="n">row</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">numbers</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="n">uppercase</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">ascii_uppercase</span>
-    <span class="n">col</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="mi">26</span><span class="o">**</span><span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">uppercase</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">letters</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">col</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="mi">26</span><span class="o">**</span><span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">uppercase</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">letters</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
     <span class="k">return</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="mi">1</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2909,7 +2946,7 @@ then the row index is <code>None</code>. The row and column index are zero based
 
     <div class="doc doc-contents ">
             <p class="doc doc-class-bases">
-              Bases: <code><a class="autorefs autorefs-internal" title="            Spreadsheet (msl.io.readers.spreadsheet.Spreadsheet)" href="#msl.io.readers.spreadsheet.Spreadsheet">Spreadsheet</a></code></p>
+              Bases: <code><a class="autorefs autorefs-internal" title="            Spreadsheet (msl.io.readers.spreadsheet.Spreadsheet)" href="./#msl.io.readers.spreadsheet.Spreadsheet">Spreadsheet</a></code></p>
 
 
 
@@ -3532,7 +3569,7 @@ returned. For example, if <code>cells="A3:D10"</code> and you want to skip the d
 <span class="normal">211</span>
 <span class="normal">212</span>
 <span class="normal">213</span>
-<span class="normal">214</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
+<span class="normal">214</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>  <span class="c1"># ty: ignore[missing-override-decorator]  # noqa: PLR0913</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">cells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">sheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -3604,7 +3641,7 @@ returned. For example, if <code>cells="A3:D10"</code> and you want to skip the d
         <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The `merged` argument must be False to read an Excel spreadsheet"</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">sheet</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">sheet</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sheet_names</span><span class="p">()</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">sheet_name</span> <span class="o">=</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -3707,7 +3744,7 @@ returned. For example, if <code>cells="A3:D10"</code> and you want to skip the d
 <span class="normal">236</span>
 <span class="normal">237</span>
 <span class="normal">238</span>
-<span class="normal">239</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sheet_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="normal">239</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sheet_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>  <span class="c1"># ty: ignore[missing-override-decorator]</span>
 <span class="w">    </span><span class="sd">"""Get the names of all sheets in the Excel spreadsheet.</span>
 
 <span class="sd">    Returns:</span>
@@ -3794,7 +3831,7 @@ returned. For example, if <code>cells="A3:D10"</code> and you want to skip the d
 
     <div class="doc doc-contents ">
             <p class="doc doc-class-bases">
-              Bases: <code><a class="autorefs autorefs-internal" title="            Spreadsheet (msl.io.readers.spreadsheet.Spreadsheet)" href="#msl.io.readers.spreadsheet.Spreadsheet">Spreadsheet</a></code></p>
+              Bases: <code><a class="autorefs autorefs-internal" title="            Spreadsheet (msl.io.readers.spreadsheet.Spreadsheet)" href="./#msl.io.readers.spreadsheet.Spreadsheet">Spreadsheet</a></code></p>
 
 
 
@@ -4394,7 +4431,7 @@ be returned. For example, if <code>cells="A3:D10"</code> and you want to skip th
 <span class="normal">227</span>
 <span class="normal">228</span>
 <span class="normal">229</span>
-<span class="normal">230</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>  <span class="c1"># noqa: C901, PLR0912, PLR0913</span>
+<span class="normal">230</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>  <span class="c1"># ty: ignore[missing-override-decorator]  # noqa: C901, PLR0912, PLR0913</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">cells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">sheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -4461,8 +4498,8 @@ be returned. For example, if <code>cells="A3:D10"</code> and you want to skip th
         <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The `invalid_date` type must be an instance of `datetime`"</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">sheet</span><span class="p">:</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached_sheet_name</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">sheet</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached_sheet_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">sheet</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached_sheet_name</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sheet_names</span><span class="p">()</span>
@@ -4476,7 +4513,7 @@ be returned. For example, if <code>cells="A3:D10"</code> and you want to skip th
             <span class="n">sheet</span> <span class="o">=</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_cached_sheet_name</span> <span class="o">=</span> <span class="n">sheet</span>
 
-    <span class="k">if</span> <span class="n">cells</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">cells</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">to_ranges</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
         <span class="n">ranges</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sheet</span><span class="si">}</span><span class="s2">!</span><span class="si">{</span><span class="n">cells</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">else</span><span class="p">:</span>
@@ -4505,7 +4542,7 @@ be returned. For example, if <code>cells="A3:D10"</code> and you want to skip th
             <span class="n">row_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">row_values</span><span class="p">))</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">cells</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">cells</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">values</span>
 
     <span class="k">if</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">:</span>
@@ -4567,7 +4604,7 @@ be returned. For example, if <code>cells="A3:D10"</code> and you want to skip th
 <span class="normal">235</span>
 <span class="normal">236</span>
 <span class="normal">237</span>
-<span class="normal">238</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sheet_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="normal">238</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sheet_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>  <span class="c1"># ty: ignore[missing-override-decorator]</span>
 <span class="w">    </span><span class="sd">"""Get the names of all sheets in the Google Sheets spreadsheet.</span>
 
 <span class="sd">    Returns:</span>
@@ -4644,7 +4681,7 @@ be returned. For example, if <code>cells="A3:D10"</code> and you want to skip th
 
     <div class="doc doc-contents ">
             <p class="doc doc-class-bases">
-              Bases: <code><a class="autorefs autorefs-internal" title="            Spreadsheet (msl.io.readers.spreadsheet.Spreadsheet)" href="#msl.io.readers.spreadsheet.Spreadsheet">Spreadsheet</a></code></p>
+              Bases: <code><a class="autorefs autorefs-internal" title="            Spreadsheet (msl.io.readers.spreadsheet.Spreadsheet)" href="./#msl.io.readers.spreadsheet.Spreadsheet">Spreadsheet</a></code></p>
 
 
 
@@ -4810,13 +4847,13 @@ that package is used to parse the contents of the file instead of the
     <span class="k">if</span> <span class="n">ext</span> <span class="o">==</span> <span class="s2">".ods"</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">ZipFile</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">as</span> <span class="n">z</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">content</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">XML</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"content.xml"</span><span class="p">))</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">XML</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"content.xml"</span><span class="p">))</span>  <span class="c1"># ty: ignore[unsound-assignment]</span>
             <span class="k">except</span> <span class="ne">SyntaxError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">e</span><span class="o">.</span><span class="n">msg</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">The ODS file might be password protected (which is not supported)"</span>
                 <span class="k">raise</span>
     <span class="k">elif</span> <span class="n">ext</span> <span class="o">==</span> <span class="s2">".fods"</span><span class="p">:</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>  <span class="c1"># noqa: PTH123</span>
-            <span class="n">content</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">XML</span><span class="p">(</span><span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">XML</span><span class="p">(</span><span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>  <span class="c1"># ty: ignore[unsound-assignment]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Unsupported OpenDocument Spreadsheet file extension </span><span class="si">{</span><span class="n">ext</span><span class="si">!r}</span><span class="s2">"</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
@@ -5316,7 +5353,7 @@ achieves the desired result.</p>
 <span class="normal">228</span>
 <span class="normal">229</span>
 <span class="normal">230</span>
-<span class="normal">231</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>  <span class="c1"># noqa: C901, PLR0912, PLR0913</span>
+<span class="normal">231</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>  <span class="c1"># ty: ignore[missing-override-decorator]  # noqa: C901, PLR0912, PLR0913</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">cells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">sheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -5387,7 +5424,7 @@ achieves the desired result.</p>
 
 <span class="sd">    ```</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">sheet</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">sheet</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sheet_names</span><span class="p">()</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -5491,7 +5528,7 @@ achieves the desired result.</p>
 <span class="normal">257</span>
 <span class="normal">258</span>
 <span class="normal">259</span>
-<span class="normal">260</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sheet_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="normal">260</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sheet_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>  <span class="c1"># ty: ignore[missing-override-decorator]</span>
 <span class="w">    </span><span class="sd">"""Get the names of all sheets in the OpenDocument Spreadsheet.</span>
 
 <span class="sd">    Returns:</span>
@@ -5532,17 +5569,21 @@ achieves the desired result.</p>
 
 
 
+
+
                 
               </article>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -5558,7 +5599,7 @@ achieves the desired result.</p>
           <a href="../node/" class="md-footer__link md-footer__link--prev" aria-label="Previous: node">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -5583,7 +5624,7 @@ achieves the desired result.</p>
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -5600,8 +5641,8 @@ achieves the desired result.</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -5617,7 +5658,7 @@ achieves the desired result.</p>
       
     
     <a href="https://github.com/MSLNZ/msl-io/" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -5628,7 +5669,7 @@ achieves the desired result.</p>
       
     
     <a href="https://pypi.org/project/msl-io/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
     </a>
   
 </div>
@@ -5638,7 +5679,7 @@ achieves the desired result.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -5646,10 +5687,15 @@ achieves the desired result.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.top", "navigation.tabs", "navigation.tabs.sticky", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.top","navigation.tabs","navigation.tabs.sticky","search.highlight","search.suggest"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
