@@ -15,6 +15,7 @@ from .freezable import FreezableMap
 from .metadata import Metadata
 
 if TYPE_CHECKING:
+    import sys
     from collections.abc import Iterator
     from logging import Logger
     from typing import Literal, SupportsIndex
@@ -22,6 +23,11 @@ if TYPE_CHECKING:
     from numpy.typing import ArrayLike, DTypeLike, NDArray
 
     from .typing import Buffer, ShapeLike, ToIndices
+
+    if sys.version_info[:2] < (3, 13):  # use < since zensical links to typing.TypeIs in 'else' case
+        from typing_extensions import TypeIs
+    else:
+        from typing import TypeIs
 
 
 class Dataset(np.lib.mixins.NDArrayOperatorsMixin, Sequence[Any]):  # noqa: PLW1641
@@ -640,7 +646,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
             obj.read_only = value
 
     @staticmethod
-    def is_dataset(obj: object) -> bool:
+    def is_dataset(obj: object) -> TypeIs[Dataset]:
         """Check if an object is an instance of [Dataset][msl.io.node.Dataset].
 
         Args:
@@ -652,7 +658,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         return isinstance(obj, Dataset)
 
     @staticmethod
-    def is_dataset_logging(obj: object) -> bool:
+    def is_dataset_logging(obj: object) -> TypeIs[DatasetLogging]:
         """Check if an object is an instance of [DatasetLogging][msl.io.node.DatasetLogging].
 
         Args:
@@ -664,7 +670,7 @@ class Group(FreezableMap["Dataset | Group"]):  # noqa: PLW1641
         return isinstance(obj, DatasetLogging)
 
     @staticmethod
-    def is_group(obj: object) -> bool:
+    def is_group(obj: object) -> TypeIs[Group]:
         """Check if an object is an instance of [Group][msl.io.node.Group].
 
         Args:
