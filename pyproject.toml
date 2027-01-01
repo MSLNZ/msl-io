@@ -141,6 +141,9 @@ implicit-bool = "ignore"
 missing-override-decorator = "ignore"  # ty catches these
 partially-unknown-type = "ignore"  # lots of numpy warnings
 
+[tool.ty.environment]
+python-platform = "win32"
+
 [tool.ty.rules]
 all = "error"
 truthiness-test-of-none-union = "ignore"
