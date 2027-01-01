@@ -326,7 +326,7 @@ def test_pow() -> None:
         assert isinstance(result, Dataset)
         assert np.array_equal(result, np.array([4.0, 25.0, 216.0]))
 
-        result = pow(lhs, d1)  # pyright: ignore[reportCallIssue, reportArgumentType, reportUnknownVariableType]
+        result = pow(lhs, d1)  # type: ignore[misc]  # pyright: ignore[reportCallIssue, reportArgumentType, reportUnknownVariableType]
         assert isinstance(result, Dataset)
         assert np.array_equal(result, np.array([4.0, 25.0, 216.0]))
 
@@ -641,8 +641,8 @@ def test_numpy_function() -> None:
     d1 = Dataset(name="d1", parent=None, read_only=True, data=[1.0, 2.0, 3.0], one=1)
 
     cos = np.cos(d1)
-    assert isinstance(cos, Dataset)  # type: ignore[unreachable]
-    assert cos.name == "cos(d1)"  # type: ignore[unreachable]
+    assert isinstance(cos, Dataset)
+    assert cos.name == "cos(d1)"
     assert cos.parent is None
     assert cos.metadata == Metadata(read_only=False, node_name="cos(d1)", one=1)
     assert np.array_equal(cos, np.cos(array))

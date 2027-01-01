@@ -69,7 +69,7 @@ def checksum(
     try:
         return _hash.hexdigest()
     except TypeError:
-        return _hash.hexdigest(shake_length)  # type: ignore[call-arg]  # pyright: ignore[reportCallIssue,reportUnknownVariableType]
+        return _hash.hexdigest(shake_length)  # pyright: ignore[reportCallIssue,reportUnknownVariableType]
 
 
 def copy(
